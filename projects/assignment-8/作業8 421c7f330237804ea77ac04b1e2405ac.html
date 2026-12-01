@@ -1,0 +1,842 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>作業8 </title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="421c7f33-0237-804e-a77a-c04b1e2405ac" class="page sans"><header><h1 class="page-title" dir="auto"><strong>作業8 </strong></h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h1 id="421c7f33-0237-80af-8ec4-ee3239c3c221" class="" dir="auto">個人介紹網頁設計與 UI／UX 視覺傳達學習整理</h1><h2 id="421c7f33-0237-8047-9f29-c3f9df3ab802" class="" dir="auto">一、個人介紹網頁設計</h2><h3 id="421c7f33-0237-803b-9afb-f640fb945d05" class="" dir="auto">1. 網頁設計目標</h3><p id="421c7f33-0237-805b-b735-eb3279ff365e" class="" dir="auto">本次練習以製作個人介紹網站為目標，透過 HTML、CSS 與 JavaScript 建立具有個人特色的網頁，並使用 GitHub Pages 發布，讓其他人可以透過網址瀏覽。</p><p id="421c7f33-0237-803f-819a-fbe428e9de9a" class="" dir="auto">網站的個人設定如下：</p><ul id="421c7f33-0237-80cb-85b8-d39619b84d2c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>姓名：</strong> Sammi</li></ul><ul id="421c7f33-0237-8046-915e-f4fb0dabef2b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>學校及科系：</strong> 國立政治大學廣告學系</li></ul><ul id="421c7f33-0237-8042-b80d-ec100ed640f4" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>個人興趣：</strong> 攝影</li></ul><ul id="421c7f33-0237-8043-800e-ec5b3c66eaeb" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>網站主題：</strong> 個人介紹與攝影作品集</li></ul><ul id="421c7f33-0237-8097-adc5-f3b5abb52353" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>整體風格：</strong> 簡約、清新、柔和，具有個人識別特色</li></ul><p id="421c7f33-0237-80ca-b2bb-c1ac4762c9e1" class="" dir="auto">網站內容主要分為自我介紹、個人興趣、精選作品及聯絡方式。首頁以「Sammi」作為主要標題，搭配簡短的自我介紹，讓訪客能迅速理解網站主人的背景及興趣。</p><h3 id="421c7f33-0237-8061-8167-de470a80f4bf" class="" dir="auto">2. 網頁視覺設計</h3><p id="421c7f33-0237-8049-bbda-e8be4aa947f7" class="" dir="auto">在視覺風格上，選擇米白色作為背景，搭配鼠尾草綠及少量暖橘色，營造柔和且具有設計感的畫面。透過幾何圖形、線條與適當留白，建立視覺節奏。</p><p id="421c7f33-0237-8011-b16c-d843ae91d367" class="" dir="auto">設計時考慮以下原則：</p><ol type="1" id="421c7f33-0237-8015-a179-da5ea38a7178" class="numbered-list" start="1" dir="auto"><li><strong>色彩一致性：</strong> 統一網站的主要配色，建立個人視覺識別。</li></ol><ol type="1" id="421c7f33-0237-80da-a888-e2924f28359e" class="numbered-list" start="2" dir="auto"><li><strong>視覺層級：</strong> 透過字體大小、粗細及位置區分重要資訊。</li></ol><ol type="1" id="421c7f33-0237-808f-8b11-c35c572790b7" class="numbered-list" start="3" dir="auto"><li><strong>留白與構圖：</strong> 避免過度裝飾，使文字及作品維持清晰。</li></ol><ol type="1" id="421c7f33-0237-80ad-973f-f774de424903" class="numbered-list" start="4" dir="auto"><li><strong>響應式設計：</strong> 讓網頁在電腦與手機上都能正常閱讀。</li></ol><ol type="1" id="421c7f33-0237-8034-b218-ef07a2fc8a19" class="numbered-list" start="5" dir="auto"><li><strong>操作便利性：</strong> 讓使用者容易找到自我介紹、作品及聯絡資訊。</li></ol><h2 id="421c7f33-0237-80d8-91b0-c5c7908822da" class="" dir="auto">二、使用 GitHub Pages 建立個人網站</h2><h3 id="421c7f33-0237-807e-9177-c011f88d013a" class="" dir="auto">1. GitHub Pages 的功能</h3><p id="421c7f33-0237-80da-900b-ce885c948510" class="" dir="auto">GitHub 是可以儲存及管理程式碼的平台，GitHub Pages 則能將 HTML、CSS 與 JavaScript 檔案發布成公開網站。</p><p id="421c7f33-0237-8045-b8a6-f8adcbdfdd97" class="" dir="auto">本次練習將製作完成的網頁上傳至 GitHub，並透過 GitHub Pages 產生可供瀏覽的網址。</p><h3 id="421c7f33-0237-8079-95de-e4b777a8f046" class="" dir="auto">2. 網站檔案結構</h3><p id="421c7f33-0237-8084-90d3-c3675f6fe76f" class="" dir="auto">為了方便後續修改，將網頁內容、視覺樣式與互動功能分別存放在不同檔案中。</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="421c7f33-0237-80a2-94ed-c714f0d56d9f" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">personal-profile/
+├── index.html
+├── style.css
+├── script.js
+└── assets/
+    ├── street.jpg
+    ├── reading.jpg
+    └── animal.jpg</code></pre><p id="421c7f33-0237-805b-9857-d40b64a97472" class="" dir="auto">各檔案功能如下：</p><table id="421c7f33-0237-80d5-b23f-cd4f70884b9f" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="421c7f33-0237-8012-8183-ea8fd3806c35" dir="ltr"><th id="`Jt]" class="simple-table-header-color simple-table-header">檔案</th><th id="=?EN" class="simple-table-header-color simple-table-header">主要功能</th></tr></thead><tbody><tr id="421c7f33-0237-8053-b185-dfbe71d6927d" dir="ltr"><td id="`Jt]" class="">index.html</td><td id="=?EN" class="">建立網頁架構、文字及作品展示內容</td></tr><tr id="421c7f33-0237-8050-bbbd-e543729fe3c4" dir="ltr"><td id="`Jt]" class="">style.css</td><td id="=?EN" class="">控制色彩、字體、圖片及排版</td></tr><tr id="421c7f33-0237-80f2-a1e5-fac33aa1f0cf" dir="ltr"><td id="`Jt]" class="">script.js</td><td id="=?EN" class="">處理網頁的 JavaScript 功能</td></tr><tr id="421c7f33-0237-8059-83ba-dc3f1ed3afb0" dir="ltr"><td id="`Jt]" class="">assets</td><td id="=?EN" class="">儲存攝影作品及其他圖片素材</td></tr></tbody></table><h3 id="421c7f33-0237-801b-b43c-f6f3085a607f" class="" dir="auto">3. 網站發布步驟</h3><ol type="1" id="421c7f33-0237-8090-8401-c430ec4280a7" class="numbered-list" start="1" dir="auto"><li>登入 GitHub，建立公開儲存庫。</li></ol><ol type="1" id="421c7f33-0237-80bf-8d7d-c7d7c4f80e36" class="numbered-list" start="2" dir="auto"><li>將 <code>index.html</code>、<code>style.css</code>、<code>script.js</code> 上傳至儲存庫。</li></ol><ol type="1" id="421c7f33-0237-80e9-afc5-dfc007a87e55" class="numbered-list" start="3" dir="auto"><li>在 <code>Settings</code> 中開啟 <code>Pages</code>。</li></ol><ol type="1" id="421c7f33-0237-80e4-bbb3-f32b3e10691d" class="numbered-list" start="4" dir="auto"><li>選擇 <code>Deploy from a branch</code>，設定 <code>main</code> 與 <code>/(root)</code>。</li></ol><ol type="1" id="421c7f33-0237-8004-9fd0-c66a8c8668d7" class="numbered-list" start="5" dir="auto"><li>儲存設定，等待網站部署完成。</li></ol><p id="421c7f33-0237-800a-b0af-e7059d033bca" class="" dir="auto">網站網址格式為：</p><p id="421c7f33-0237-805b-9e33-fcaefcd53e8b" class="" dir="auto"><code>https://使用者名稱.github.io/儲存庫名稱/</code></p><h3 id="421c7f33-0237-803d-920f-d3b41ec91a6a" class="" dir="auto">4. 上傳 assets 資料夾遇到的問題</h3><p id="421c7f33-0237-8023-9fbf-c127aa11ae39" class="" dir="auto">實際操作時，遇到 GitHub 網頁版無法直接上傳整個 <code>assets</code> 資料夾的情況。</p><p id="421c7f33-0237-8036-bc21-c1b8d9f76a59" class="" dir="auto">解決方式是在 GitHub 建立新檔案，將檔案名稱設定為：</p><p id="421c7f33-0237-80a5-ad7b-e53f0971754d" class="" dir="auto"><code>assets/.gitkeep</code></p><p id="421c7f33-0237-80e6-a7b6-dcc0d423a69b" class="" dir="auto">提交後，GitHub 就會建立 <code>assets</code> 資料夾，接著可以進入該資料夾，分別上傳攝影照片。</p><p id="421c7f33-0237-803c-a397-f1d48c16d584" class="" dir="auto">這次操作讓我理解網站的圖片必須正確對應檔案路徑。例如：</p><pre id="421c7f33-0237-8097-908c-c17061f85299" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">&lt;img src=&quot;assets/street.jpg&quot; alt=&quot;城市巷弄&quot;&gt;</code></pre><p id="421c7f33-0237-8054-b487-cc342ca921ec" class="" dir="auto">如果檔案名稱、大小寫或資料夾位置不一致，就可能造成圖片無法顯示。</p><h2 id="421c7f33-0237-8095-b059-ce02f8cae9bc" class="" dir="auto">三、個人名片設計</h2><h3 id="421c7f33-0237-8078-ac74-c69c2efc895e" class="" dir="auto">1. 設計需求</h3><p id="421c7f33-0237-8074-a72d-f3356e573d6d" class="" dir="auto">完成個人網站後，進一步將相同的視覺風格延伸至個人名片。</p><p id="421c7f33-0237-8094-823d-d8a0dd634cfa" class="" dir="auto">名片規格如下：</p><ul id="421c7f33-0237-80ed-bc8d-d68be6709198" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>尺寸：</strong> 9 × 5.4 公分</li></ul><ul id="421c7f33-0237-8070-a47a-da4496e370c5" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>QRCode 尺寸：</strong> 1.8 × 1.8 公分</li></ul><ul id="421c7f33-0237-80b9-8c10-c9bd1fac8af5" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>姓名：</strong> Sammi</li></ul><ul id="421c7f33-0237-802b-a066-f9767eac0450" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>身份：</strong> 政大廣告系</li></ul><ul id="421c7f33-0237-803a-a1de-e00c47139526" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>興趣：</strong> 喜歡攝影</li></ul><h3 id="421c7f33-0237-8076-8b87-e2e57b4bac92" class="" dir="auto">2. 視覺設計概念</h3><p id="421c7f33-0237-804c-9471-e2d03b52ce5c" class="" dir="auto">名片延續個人網站的米白色背景、鼠尾草綠及簡約幾何元素，並透過字體大小建立資訊層級。</p><p id="421c7f33-0237-80f6-beec-db3855bb1273" class="" dir="auto">左側以較大的「Sammi」作為視覺焦點，下方放置科系及攝影興趣，搭配相機圖示強化個人特色。右側保留 QRCode 區域，方便其他人掃描並瀏覽個人網站。</p><p id="421c7f33-0237-8083-87d3-dc0a6fca9863" class="" dir="auto">在第二次設計中，加入已提供的 QRCode 圖檔，讓名片同時具備個人識別與網站導覽功能。</p><h3 id="421c7f33-0237-801c-a96e-daebe18c39c6" class="" dir="auto">3. 學習重點</h3><p id="421c7f33-0237-8071-bf63-c4581b42889a" class="" dir="auto">名片與網頁使用相同的色彩、字體風格及幾何元素，讓不同媒介之間具有一致的視覺識別。</p><p id="421c7f33-0237-80b5-84f0-cbcc5acd1ab9" class="" dir="auto">這次練習也讓我思考實體設計與數位介面的關係。名片的空間有限，需要透過字體大小及排版建立資訊層級，而 QRCode 則能連結至內容更完整的個人網站，讓實體與數位設計相互配合。</p><h2 id="421c7f33-0237-809f-88b1-f125ff0901bb" class="" dir="auto">四、在個人網頁加入攝影作品</h2><h3 id="421c7f33-0237-8023-a00f-cbf42aa2a4df" class="" dir="auto">1. 作品展示需求</h3><p id="421c7f33-0237-804b-a333-e8197b057961" class="" dir="auto">為了讓個人網站更完整，加入三張自己拍攝的攝影作品，將原本以幾何圖案為主的展示區改成實際的攝影作品集。</p><p id="421c7f33-0237-80e5-b7f1-d79e66707139" class="" dir="auto">三張照片分別呈現不同主題：</p><table id="421c7f33-0237-807d-aa5d-ec13e8591f65" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="421c7f33-0237-80da-b240-e23edab10c83" dir="ltr"><th id="vZVE" class="simple-table-header-color simple-table-header">作品名稱（暫定）</th><th id="Zp~;" class="simple-table-header-color simple-table-header">攝影主題</th><th id="PXzK" class="simple-table-header-color simple-table-header">視覺特色</th></tr></thead><tbody><tr id="421c7f33-0237-80df-8bc1-f06d0a91ad10" dir="ltr"><td id="vZVE" class="">城市巷弄</td><td id="Zp~;" class="">街頭攝影</td><td id="PXzK" class="">建築、街道與天空形成空間層次</td></tr><tr id="421c7f33-0237-80c3-97c7-d0fbc0bf01fc" dir="ltr"><td id="vZVE" class="">午後閱讀</td><td id="Zp~;" class="">生活攝影</td><td id="PXzK" class="">人物、書本與咖啡廳的暖色調氛圍</td></tr><tr id="421c7f33-0237-8059-b667-db11d8c82c1f" dir="ltr"><td id="vZVE" class="">水中的相遇</td><td id="Zp~;" class="">動物攝影</td><td id="PXzK" class="">動物、水面紋理及倒影形成視覺焦點</td></tr></tbody></table><h3 id="421c7f33-0237-802d-a7a8-cc465e1cba98" class="" dir="auto">2. 網頁展示方式</h3><p id="421c7f33-0237-809e-bc42-e4ad6b9083c1" class="" dir="auto">作品採用卡片式排版，將照片與作品名稱、類別及簡短介紹搭配呈現。</p><p id="421c7f33-0237-800d-955b-c922c99209ea" class="" dir="auto">在 HTML 中加入圖片：</p><pre id="421c7f33-0237-8009-a735-e777f86fba17" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">&lt;div class=&quot;project-art&quot;&gt;
+  &lt;img src=&quot;assets/street.jpg&quot;
+       alt=&quot;城市巷弄攝影作品&quot;&gt;
+&lt;/div&gt;</code></pre><p id="421c7f33-0237-8094-a118-db9f2afa8ec9" class="" dir="auto">再透過 CSS 控制照片尺寸及互動效果：</p><pre id="421c7f33-0237-80cb-a433-ee91801cbb00" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">.project-art {
+  height: 220px;
+  overflow: hidden;
+}
+
+.project-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.project-art img:hover {
+  transform: scale(1.05);
+}</code></pre><p id="421c7f33-0237-805b-88a4-f4e0ff64a0ee" class="" dir="auto"><code>object-fit: cover</code> 可以讓不同尺寸的圖片填滿展示區域，但也可能裁切照片，因此需要考慮攝影作品的原始構圖。</p><p id="421c7f33-0237-80bf-9130-e3471dff7f8f" class="" dir="auto">另外，透過超連結讓使用者點擊作品後，可以開啟原始照片：</p><pre id="421c7f33-0237-8067-a2cc-fdf8afcc17bc" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">&lt;a href=&quot;assets/street.jpg&quot; target=&quot;_blank&quot;&gt;
+  &lt;img src=&quot;assets/street.jpg&quot;
+       alt=&quot;城市巷弄&quot;&gt;
+&lt;/a&gt;</code></pre><h2 id="421c7f33-0237-8074-bc08-db663feb4351" class="" dir="auto">五、UI、UX 與視覺傳達設計的關係</h2><h3 id="421c7f33-0237-80ff-93b5-d0e4784fb77f" class="" dir="auto">1. UI 與 UX 的基本概念</h3><p id="421c7f33-0237-800e-89a9-e139b7fbf406" class="" dir="auto">UI（User Interface）是使用者接觸及操作的介面，包括字體、色彩、圖片、按鈕、選單及排版。</p><p id="421c7f33-0237-800c-b81d-c9c976ae0043" class="" dir="auto">UX（User Experience）則關注使用者在瀏覽與操作網站時的整體感受，例如能否迅速理解資訊、找到作品、順利操作及完成瀏覽目標。</p><p id="421c7f33-0237-8011-8812-c9f88fe412f4" class="" dir="auto">視覺傳達設計與 UI／UX 密切相關。設計者透過視覺層級、構圖、色彩及符號等元素，協助使用者辨認資訊的重要程度、理解網站功能，並建立對網站的印象。</p><p id="421c7f33-0237-8008-9540-c2a01db4fe0f" class="" dir="auto">以個人介紹網站為例，首頁的大字標題讓訪客快速辨認網站主人，作品卡片則協助使用者瀏覽不同照片。如果圖片可以點擊，也應透過互動效果提示其操作方式。</p><h3 id="421c7f33-0237-8080-a212-c3e019ca7f12" class="" dir="auto">2. 視覺傳達設計的六項學習重點</h3><h4 id="421c7f33-0237-80f1-be14-e245c1361ee9" class="" dir="auto">（一）視覺層級（Visual Hierarchy）</h4><p id="421c7f33-0237-808e-a385-ce86fc13e4cd" class="" dir="auto">透過字體大小、粗細、色彩對比、位置及留白，建立資訊的閱讀順序。</p><p id="421c7f33-0237-80b0-8db1-d28769801243" class="" dir="auto">以個人網站為例，首頁的「Sammi」使用較大的字體，讓訪客先注意到姓名，再閱讀科系、個人介紹及攝影作品。</p><p id="421c7f33-0237-80b7-b416-f884e067bd8e" class="" dir="auto">設計時可以思考：使用者是否能在短時間內理解網站主題？重要資訊是否足夠突出？</p><h4 id="421c7f33-0237-80e8-9db0-f51738735ce3" class="" dir="auto">（二）網格系統與版面構圖（Grid &amp; Layout）</h4><p id="421c7f33-0237-80b9-99f6-d97bce989b0b" class="" dir="auto">網格系統有助於建立對齊、間距及比例的一致性，也能讓內容在不同尺寸的螢幕上維持清晰。</p><p id="421c7f33-0237-809e-baf8-dc0ecee742cf" class="" dir="auto">在攝影作品集的設計中，可以比較單欄、雙欄及三欄排列的差異。不同的排版方式會影響照片的呈現比例、閱讀節奏，以及觀眾的注意力。</p><h4 id="421c7f33-0237-80ea-a2cd-deb34875d8bc" class="" dir="auto">（三）色彩、字體與視覺識別（Visual Identity）</h4><p id="421c7f33-0237-80f5-8283-cd3beea73bec" class="" dir="auto">色彩及字體能影響網站的整體印象，也會影響資訊的辨識程度。</p><p id="421c7f33-0237-80e4-ac0b-dbc53de195db" class="" dir="auto">Sammi 個人網站使用鼠尾草綠與米白色，呈現柔和、清新的視覺風格，並延伸至名片設計，建立一致的個人識別。</p><p id="421c7f33-0237-8078-8f34-cad6bfcdf36f" class="" dir="auto">然而，設計時仍需要注意文字與背景之間的對比，避免因為追求柔和色調而降低可讀性。</p><h4 id="421c7f33-0237-8017-93d7-c8fa41435dce" class="" dir="auto">（四）圖像敘事與資訊編排（Visual Storytelling）</h4><p id="421c7f33-0237-806d-a750-e2b1a2ac67f6" class="" dir="auto">圖片的選擇、裁切、排序及文字說明，都會影響觀眾對內容的理解。</p><p id="421c7f33-0237-806a-afee-d6a75084efd1" class="" dir="auto">攝影作品集尤其需要考慮照片之間的關係。例如將城市巷弄、午後閱讀及動物攝影依不同順序排列，可能呈現不同的情緒與故事節奏。</p><p id="421c7f33-0237-8065-a4fe-fcea91820d6e" class="" dir="auto">因此，作品展示需要考慮整體的視覺敘事，而不只是將照片放進網頁。</p><h4 id="421c7f33-0237-80ac-ab62-ccb17683b79a" class="" dir="auto">（五）互動提示與操作回饋（Interaction &amp; Feedback）</h4><p id="421c7f33-0237-8046-a8cd-efbfa462580f" class="" dir="auto">使用者需要知道哪些元素可以操作，以及操作後會產生什麼結果。</p><p id="421c7f33-0237-807e-9162-ffb46399a38f" class="" dir="auto">例如，滑鼠移到攝影作品時，照片產生輕微放大效果，可以提示該作品具有互動功能；點擊後開啟完整照片，則能讓使用者進一步欣賞作品。</p><p id="421c7f33-0237-801c-ba9c-ffb164ae17bb" class="" dir="auto">這些互動細節會影響網站的易用性。</p><h4 id="421c7f33-0237-8072-833b-eb8c29e70cc1" class="" dir="auto">（六）響應式設計與無障礙（Responsive Design &amp; Accessibility）</h4><p id="421c7f33-0237-804a-8b0f-e307224c7148" class="" dir="auto">網頁需要適應不同螢幕尺寸，讓使用者在電腦、平板及手機上都能正常閱讀與操作。</p><p id="421c7f33-0237-80fb-b0ba-e318c868e698" class="" dir="auto">設計時應注意字體大小、色彩對比、圖片替代文字，以及按鈕和連結是否容易操作。</p><p id="421c7f33-0237-801c-ba01-c2ad895816fc" class="" dir="auto">例如，電腦版使用三欄作品展示，手機版可以調整成單欄，避免照片縮得太小。</p><h2 id="421c7f33-0237-80a7-adcd-c692393e88ab" class="" dir="auto">六、如何評估網頁的 UI／UX 設計</h2><p id="421c7f33-0237-80b2-915e-f10e581e39d7" class="" dir="auto">完成網站後，可以從以下五個問題進行檢查：</p><ol type="1" id="421c7f33-0237-8061-846b-eb4a4f71f321" class="numbered-list" start="1" dir="auto"><li>使用者能否迅速辨認網站的主人與主題？</li></ol><ol type="1" id="421c7f33-0237-80c8-92f7-f7cca1a8c4e7" class="numbered-list" start="2" dir="auto"><li>文字與圖片是否具有清楚的視覺層級？</li></ol><ol type="1" id="421c7f33-0237-8010-906e-cf4eb46011ac" class="numbered-list" start="3" dir="auto"><li>攝影作品是否能完整呈現，並方便放大查看？</li></ol><ol type="1" id="421c7f33-0237-802d-9615-eaf54e9b689c" class="numbered-list" start="4" dir="auto"><li>使用者能否直覺找到需要的資訊並操作網站？</li></ol><ol type="1" id="421c7f33-0237-8026-8b92-f6a26d325a46" class="numbered-list" start="5" dir="auto"><li>網頁在手機上是否仍然清晰、容易使用？</li></ol><p id="421c7f33-0237-8078-b442-c3d6f84a7438" class="" dir="auto">也可以邀請未曾看過網站的同學進行簡單測試，請他們找到攝影作品、開啟完整照片，再返回首頁。透過觀察操作過程中的困難，進一步調整網頁設計。</p><h2 id="421c7f33-0237-80af-8e05-c4af6f4880d2" class="" dir="auto">七、心得</h2><p id="421c7f33-0237-80b4-b66b-e90ba2d28466" class="" dir="auto">我覺得 AI 在實際操作上的幫助也很大。這次需要利用 GitHub Pages 發布網站，並自行加入攝影作品，過程中遇到不少原本不熟悉的操作，例如如何整理網站檔案、建立 <code>assets</code> 資料夾，以及將照片正確顯示在網頁上。</p><p id="421c7f33-0237-8028-89fc-f526d9d193ad" class="" dir="auto">透過直接向 AI 提問，我可以按照自己的進度逐步完成，也能針對不理解的步驟繼續詢問。這讓我覺得學習網頁設計沒有想像中那麼困難，即使沒有太多程式基礎，也能透過 AI 的協助嘗試製作自己的網站。</p><figure id="421c7f33-0237-808c-a5ca-d4be3f2196ad" class="image" data-notion-image="%E4%BD%9C%E6%A5%AD8/%E5%80%8B%E4%BA%BA%E7%B6%B2%E7%AB%99%E8%88%87_UI%EF%BC%8FUX_%E5%AD%B8%E7%BF%92%E6%95%B4%E7%90%86.png" dir="ltr"><a href="%E4%BD%9C%E6%A5%AD8/%E5%80%8B%E4%BA%BA%E7%B6%B2%E7%AB%99%E8%88%87_UI%EF%BC%8FUX_%E5%AD%B8%E7%BF%92%E6%95%B4%E7%90%86.png"><img style="width:691.9921875px" src="%E4%BD%9C%E6%A5%AD8/%E5%80%8B%E4%BA%BA%E7%B6%B2%E7%AB%99%E8%88%87_UI%EF%BC%8FUX_%E5%AD%B8%E7%BF%92%E6%95%B4%E7%90%86.png"/></a></figure><p id="421c7f33-0237-80bc-b3ec-e479bad0a26d" class="" dir="auto">原始對話連結：<a href="https://chatgpt.com/share/6b047e62-a3c4-83ee-93a3-5d3bd4aca981">https://chatgpt.com/share/6b047e62-a3c4-83ee-93a3-5d3bd4aca981</a></p><p id="421c7f33-0237-80e5-b285-dcf0248f859e" class="" dir="auto">網址：<strong><a href="https://113405048-sammi.github.io/profile/">https://113405048-sammi.github.io/profile/</a></strong></p><p id="421c7f33-0237-80f1-9649-f9d81f3fa2ac" class="" dir="auto">名片：</p><figure id="421c7f33-0237-80eb-acb8-d3745a76e76e" class="image" data-notion-image="%E4%BD%9C%E6%A5%AD8/Sammi_%E6%94%9D%E5%BD%B1%E5%90%8D%E7%89%87%E8%88%87_QR_Code.png" dir="ltr"><a href="%E4%BD%9C%E6%A5%AD8/Sammi_%E6%94%9D%E5%BD%B1%E5%90%8D%E7%89%87%E8%88%87_QR_Code.png"><img style="width:691.984375px" src="%E4%BD%9C%E6%A5%AD8/Sammi_%E6%94%9D%E5%BD%B1%E5%90%8D%E7%89%87%E8%88%87_QR_Code.png"/></a></figure></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
