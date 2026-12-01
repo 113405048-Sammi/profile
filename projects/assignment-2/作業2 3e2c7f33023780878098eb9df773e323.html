@@ -1,0 +1,814 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>作業2</title><meta name="data-notion-page-icon" content="✏️"/><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ctext%20y%3D%22.9em%22%20font-size%3D%2290%22%3E%E2%9C%8F%EF%B8%8F%3C%2Ftext%3E%3C%2Fsvg%3E"/><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="3e2c7f33-0237-8087-8098-eb9df773e323" class="page sans" data-notion-page-icon="✏️"><header><img class="page-cover-image" src="%E4%BD%9C%E6%A5%AD2/IMG_5659%201.heic" style="object-position:center 50%"/><div class="page-header-icon page-header-icon-with-cover"><span class="icon" data-emoji="✏️"></span></div><h1 class="page-title" dir="auto">作業2</h1><p class="page-description" dir="auto"></p><table class="properties"><tbody><tr class="property-row property-row-created_time"><th><span class="icon property-icon"><img src="https://app.notion.com/icons/clock_gray.svg" style="width:14px;height:14px;display:block"/></span>Created</th><td><time datetime="2026-09-21T14:33">2026年9月21日 下午2:33</time></td></tr></tbody></table></header><div class="page-body"><h1 id="3e2c7f33-0237-80af-969c-d32e6ba7c517" class="" dir="auto">50嵐品牌案例整理</h1><figure id="3e2c7f33-0237-8017-98ae-fe1dfe2f45fb" class="image" data-notion-image="%E4%BD%9C%E6%A5%AD2/IMG_5659.heic" dir="ltr"><a href="%E4%BD%9C%E6%A5%AD2/IMG_5659.heic"><img src="%E4%BD%9C%E6%A5%AD2/IMG_5659.heic"/></a></figure><p id="3e2c7f33-0237-800f-b7c2-ee4cdf8b097f" class="" dir="auto">（現場實拍照片）</p><h2 id="3e2c7f33-0237-80ce-ae4d-e64147bb7a89" class="" dir="auto">一、案例介紹</h2><h3 id="3e2c7f33-0237-80db-8441-d56a70dc2a8f" class="" dir="auto">1. 品牌背景</h3><p id="3e2c7f33-0237-800a-8fdd-cd12bae349a9" class="" dir="auto">50嵐是台灣具代表性的連鎖手搖飲品牌之一，早期從台南飲料攤起家，之後逐漸發展成連鎖茶飲體系。</p><p id="3e2c7f33-0237-80dd-b857-cbe6e4547fcf" class="" dir="auto">品牌名稱「50嵐」來自日本姓氏「五十嵐」，將「五十」改成阿拉伯數字「50」，形成「50＋嵐」的特殊組合。這樣的名稱較短、容易辨識，也讓品牌名稱本身具有強烈的視覺特色。</p><p id="3e2c7f33-0237-80c4-a39d-ea6aedcbf621" class="" dir="auto">早期50嵐曾使用「<strong>綠茶連鎖專賣店</strong>」作為定位，因此品牌最初建立的核心之一是茶飲，尤其是綠茶。不過隨著產品線擴大，目前已經不只是綠茶專賣，而是涵蓋純茶、奶茶、茶拿鐵、水果茶、咀嚼系飲品等完整手搖飲品項。</p><hr id="3e2c7f33-0237-80a5-8d48-fb70bc12dc5d" dir="auto"/><h2 id="3e2c7f33-0237-80e9-9090-c59bf010af6d" class="" dir="auto">二、Logo與品牌視覺</h2><h3 id="3e2c7f33-0237-80b5-9bef-fe2871e4d9e1" class="" dir="auto">Logo設計特色</h3><p id="3e2c7f33-0237-80ff-b643-f207f6d943ba" class="" dir="auto">50嵐的Logo主要由：</p><ul id="3e2c7f33-0237-8073-84e1-f3f78ac7de26" class="bulleted-list" dir="auto"><li style="list-style-type:disc">數字「50」</li></ul><ul id="3e2c7f33-0237-8048-8554-df4d6f77ca6f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">中文字「嵐」</li></ul><ul id="3e2c7f33-0237-809e-9d86-d44e59614634" class="bulleted-list" dir="auto"><li style="list-style-type:disc">藍色橢圓</li></ul><ul id="3e2c7f33-0237-8016-bc61-ed9d9d16d2dc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">白色粗體標準字</li></ul><p id="3e2c7f33-0237-8096-9639-cc6d981c3ec9" class="" dir="auto">所組成。</p><p id="3e2c7f33-0237-80e1-a3b9-defcdb6501fe" class="" dir="auto">它沒有另外使用茶葉、杯子或珍珠等明顯的飲料圖案，而是直接將「50嵐」品牌名稱本身作為主要視覺。</p><p id="3e2c7f33-0237-80e6-b4af-ea2a606f4f8c" class="" dir="auto">因此可以理解成：</p><blockquote id="3e2c7f33-0237-806f-9167-ffde5a93e551" class="" dir="auto"><strong>50嵐不是用圖案解釋自己是飲料店，而是讓品牌名稱本身變成圖案。</strong></blockquote><p id="3e2c7f33-0237-801b-8a7e-d96642847263" class="" dir="auto">「50」的圓弧造型與「嵐」較複雜、厚重的筆畫形成明顯對比，加上粗大的字體，讓Logo即使放在店面招牌上，也能從較遠的地方辨識。</p><p id="3e2c7f33-0237-80da-89d9-c6fb7cc89278" class="" dir="auto">目前沒有可靠的公開資料指出50嵐Logo與標準字是由哪一家設計公司或哪位設計師設計，因此較適合稱作品牌的<strong>客製化標準字</strong>，而不是直接認定為某一套現成字型。</p><hr id="3e2c7f33-0237-80cd-86b7-e81be3808f4d" dir="auto"/><h2 id="3e2c7f33-0237-8031-8b85-fb2042b0c847" class="" dir="auto">三、為什麼50嵐使用藍色？</h2><p id="3e2c7f33-0237-8072-af69-edffdd1aab3e" class="" dir="auto">「嵐」和「藍」同音，因此很容易讓人聯想到Logo的藍色。</p><p id="3e2c7f33-0237-80d8-aa03-f434dcbfe5cd" class="" dir="auto">不過，目前沒有資料能證明50嵐最初選擇藍色，就是因為「嵐＝藍」的諧音。</p><p id="3e2c7f33-0237-80fb-8ce5-e165d1f886ab" class="" dir="auto">比較適合的分析方式是：</p><blockquote id="3e2c7f33-0237-8012-b5d7-f58d8867892c" class="" dir="auto"><strong>「嵐」與「藍」的同音關係，使品牌名稱與藍色產生自然的聯想，即使不一定是最初設計原因，仍能強化消費者的品牌記憶。</strong></blockquote><hr id="3e2c7f33-0237-800a-bc3f-fb3372992d3e" dir="auto"/><h2 id="3e2c7f33-0237-8062-9d5c-e3c2b6e4a64a" class="" dir="auto">四、黃藍配色如何形成品牌記憶？</h2><p id="3e2c7f33-0237-805d-8f33-f7eb6065ac87" class="" dir="auto">50嵐過去大量使用黃色與藍色，形成很強的視覺辨識。</p><p id="3e2c7f33-0237-8055-8200-d631e7f54707" class="" dir="auto">黃色本身亮度高、容易吸引注意；藍色則與黃色形成明顯的冷暖及明暗對比。</p><p id="3e2c7f33-0237-80f7-a95e-df82afaa3212" class="" dir="auto">但真正讓消費者形成深刻印象的，不只是兩種顏色本身，而是：</p><blockquote id="3e2c7f33-0237-8079-9e0f-dd8d5c78387a" class="" dir="auto"><strong>高對比＋簡單視覺＋長期重複</strong></blockquote><p id="3e2c7f33-0237-8066-83aa-d74b004a9206" class="" dir="auto">當消費者長期在店面、招牌、飲料杯看到相同的黃藍組合，就容易形成：</p><blockquote id="3e2c7f33-0237-80e2-8585-ecb450441c03" class="" dir="auto"><strong>黃色＋藍色＝50嵐</strong></blockquote><p id="3e2c7f33-0237-80d6-87c9-e2d87be4d73f" class="" dir="auto">的直接聯想。</p><p id="3e2c7f33-0237-802d-9b18-e8068e531f62" class="" dir="auto">因此品牌色最後不只是一種裝飾，而會變成品牌的「記憶符號」。</p><p id="3e2c7f33-0237-8018-a358-e25e25c79335" class="" dir="auto">類似的案例還包括：</p><ul id="3e2c7f33-0237-8085-bebe-cd75693545d6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">可不可熟成紅茶：墨綠＋米白＋復古風格</li></ul><ul id="3e2c7f33-0237-80a8-a548-ebbb9bb13ed9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">麻古茶坊：紅色Logo</li></ul><ul id="3e2c7f33-0237-80cf-80bd-ec7245226f85" class="bulleted-list" dir="auto"><li style="list-style-type:disc">CoCo都可：橘黃色系</li></ul><ul id="3e2c7f33-0237-808c-8f9a-fa32b9f47d31" class="bulleted-list" dir="auto"><li style="list-style-type:disc">迷客夏：綠色、乳白與乳牛意象</li></ul><p id="3e2c7f33-0237-801e-b2a5-ef2fcfe405b2" class="" dir="auto">共同點都是透過固定色彩與長期重複，讓消費者即使還沒看到完整品牌名稱，也能先辨認品牌。</p><hr id="3e2c7f33-0237-807c-8174-e78c0c58ce48" dir="auto"/><h1 id="3e2c7f33-0237-807c-a101-c267642ad289" class="" dir="auto">五、「綠茶連鎖專賣店」的品牌定位</h1><p id="3e2c7f33-0237-803e-b5ca-c86229c7e8ad" class="" dir="auto">50嵐早期曾以「綠茶連鎖專賣店」作為明確的產品定位。</p><p id="3e2c7f33-0237-8039-9d7a-f7fc77e938df" class="" dir="auto">當品牌知名度還沒有建立時，這樣的副標可以直接告訴消費者：</p><blockquote id="3e2c7f33-0237-80da-ba9c-c37c8fb81174" class="" dir="auto"><strong>50嵐是一家以茶飲、尤其是綠茶為核心的飲料店。</strong></blockquote><p id="3e2c7f33-0237-80fc-b074-e7d6b8eaef5b" class="" dir="auto">但現在消費者去50嵐，不一定會購買綠茶，也可能選擇：</p><ul id="3e2c7f33-0237-80f2-99e3-ffae1362cd00" class="bulleted-list" dir="auto"><li style="list-style-type:disc">波霸奶茶</li></ul><ul id="3e2c7f33-0237-80cf-b2d4-fa353975da58" class="bulleted-list" dir="auto"><li style="list-style-type:disc">四季春</li></ul><ul id="3e2c7f33-0237-805a-b146-d436319450da" class="bulleted-list" dir="auto"><li style="list-style-type:disc">紅茶拿鐵</li></ul><ul id="3e2c7f33-0237-8082-b547-dc385926cb1c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">冰淇淋紅茶</li></ul><ul id="3e2c7f33-0237-8070-af3b-cc3506164c70" class="bulleted-list" dir="auto"><li style="list-style-type:disc">水果茶</li></ul><ul id="3e2c7f33-0237-80cd-9d86-cbb7d3039d34" class="bulleted-list" dir="auto"><li style="list-style-type:disc">茶拿鐵</li></ul><p id="3e2c7f33-0237-8068-babf-fbc17304e1a3" class="" dir="auto">因此今天的50嵐已經從：</p><blockquote id="3e2c7f33-0237-8043-987d-c51368fa0a28" class="" dir="auto"><strong>「綠茶專賣店」</strong></blockquote><p id="3e2c7f33-0237-80d2-9d8d-d0c1305da216" class="" dir="auto">逐漸轉變成：</p><blockquote id="3e2c7f33-0237-8064-bfe9-fe1dea0d0afc" class="" dir="auto"><strong>「以茶為核心的綜合型手搖飲品牌」</strong></blockquote><p id="3e2c7f33-0237-8036-870f-d5e5fc6ccc90" class="" dir="auto">品牌名稱、Logo與配色本身的辨識度，也已經比「綠茶專賣」這個早期定位更強。</p><hr id="3e2c7f33-0237-80b5-a491-de7d16c7ea80" dir="auto"/><h1 id="3e2c7f33-0237-80ad-b809-e1b9f40097f0" class="" dir="auto">六、社群產品宣傳案例</h1><p id="3e2c7f33-0237-8062-ac38-e963b6816fe6" class="" dir="auto">在50嵐官方社群的產品宣傳圖中，可以看到品牌現在已經不一定每張圖都強調傳統黃藍配色。</p><p id="3e2c7f33-0237-80c8-a77b-de36b2f232fa" class="" dir="auto">以「情人茶／8冰綠」宣傳圖為例，整體大量使用：</p><ul id="3e2c7f33-0237-80b3-a701-c73b2a4114e0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">黃色</li></ul><ul id="3e2c7f33-0237-8065-b869-c43212cb69ee" class="bulleted-list" dir="auto"><li style="list-style-type:disc">綠色</li></ul><ul id="3e2c7f33-0237-8058-95a1-f0f1cde2e780" class="bulleted-list" dir="auto"><li style="list-style-type:disc">檸檬、金桔等水果圖像</li></ul><ul id="3e2c7f33-0237-80db-ae40-ca9d28df7cae" class="bulleted-list" dir="auto"><li style="list-style-type:disc">冰塊</li></ul><ul id="3e2c7f33-0237-80e4-87ae-ea1d60bc9760" class="bulleted-list" dir="auto"><li style="list-style-type:disc">實拍透明茶飲</li></ul><p id="3e2c7f33-0237-8058-8a15-f6d49866f186" class="" dir="auto">主要目的是直接傳達：</p><blockquote id="3e2c7f33-0237-8001-885d-d1b635bafd9b" class="" dir="auto"><strong>酸甜、清爽、果香、夏天</strong></blockquote><p id="3e2c7f33-0237-80d1-98e4-f3166d02906d" class="" dir="auto">等產品感受。</p><p id="3e2c7f33-0237-80ea-8a7e-f1dc2ee6b8fb" class="" dir="auto">這表示品牌色退到第二層，產品本身的色彩則成為第一層視覺。</p><h3 id="3e2c7f33-0237-8081-a9b4-fab5a44c73c0" class="" dir="auto">視覺層級</h3><p id="3e2c7f33-0237-80ec-97de-e558e10a174f" class="" dir="auto">第一眼看到：</p><blockquote id="3e2c7f33-0237-80cb-90c8-ec4744b5ed74" class="" dir="auto"><strong>飲料</strong></blockquote><p id="3e2c7f33-0237-8004-beb2-e2439470357e" class="" dir="auto">第二眼看到：</p><blockquote id="3e2c7f33-0237-801d-9819-f16de0dccad3" class="" dir="auto"><strong>情人茶、8冰綠</strong></blockquote><p id="3e2c7f33-0237-80c5-9a7b-f0572a9d73f3" class="" dir="auto">第三眼才閱讀：</p><blockquote id="3e2c7f33-0237-80ed-a510-d45a41a42937" class="" dir="auto"><strong>產品配方與宣傳文案</strong></blockquote><p id="3e2c7f33-0237-803b-b6d6-ebe9871e3b0e" class="" dir="auto">這種設計很符合社群使用情境，因為消費者快速滑動貼文時，產品必須先抓住注意力。</p><hr id="3e2c7f33-0237-80f6-b36a-f4b78cde24ee" dir="auto"/><h1 id="3e2c7f33-0237-80fc-996e-f56dff03bf9c" class="" dir="auto">七、情人茶與8冰綠的命名</h1><h2 id="3e2c7f33-0237-8073-b226-fb051d5003ae" class="" dir="auto">8冰綠</h2><p id="3e2c7f33-0237-8034-a620-f310aa083063" class="" dir="auto">8冰綠主要由：</p><blockquote id="3e2c7f33-0237-80d8-a70e-fef53129e35c" class="" dir="auto"><strong>金桔＋梅醬＋綠茶</strong></blockquote><p id="3e2c7f33-0237-8031-9b3e-fb5077e11bd9" class="" dir="auto">組成。</p><p id="3e2c7f33-0237-8043-b500-e6ec45d3c7f9" class="" dir="auto">「8」並不是指八種材料，而是早期飲料中的果物排列，在視覺上近似數字「8」，加上冰飲與綠茶，因此形成「8冰綠」這個名稱。</p><p id="3e2c7f33-0237-802c-9ca2-ee98842f28b9" class="" dir="auto">它屬於比較典型的：</p><blockquote id="3e2c7f33-0237-8088-81d9-e56b9ff3458f" class="" dir="auto"><strong>視覺型命名</strong></blockquote><p id="3e2c7f33-0237-8099-99a2-f39106715727" class="" dir="auto">相比直接叫「金桔梅子綠茶」，「8冰綠」更容易形成品牌記憶。</p><hr id="3e2c7f33-0237-801e-95cc-f79223ed4f06" dir="auto"/><h2 id="3e2c7f33-0237-809b-87a2-fdca4b2e938b" class="" dir="auto">情人茶</h2><p id="3e2c7f33-0237-80cf-8df7-ce866b83e92e" class="" dir="auto">情人茶主要由：</p><blockquote id="3e2c7f33-0237-8052-864b-c21fe82c7f66" class="" dir="auto"><strong>檸檬＋梅醬＋綠茶</strong></blockquote><p id="3e2c7f33-0237-80b6-9ecc-c49873f07b31" class="" dir="auto">組成。</p><p id="3e2c7f33-0237-8091-876f-d2db67dd89ed" class="" dir="auto">目前沒有明確資料指出當初為什麼正式取名為「情人茶」，但它酸酸甜甜的味道，很容易與戀愛的「酸甜滋味」產生聯想。</p><p id="3e2c7f33-0237-80b0-9c11-e06f1201f32e" class="" dir="auto">品牌現在的宣傳也會使用：</p><ul id="3e2c7f33-0237-8083-8a74-e876751b1034" class="bulleted-list" dir="auto"><li style="list-style-type:disc">戀愛系</li></ul><ul id="3e2c7f33-0237-8088-961d-e214dde06a86" class="bulleted-list" dir="auto"><li style="list-style-type:disc">酸甜系</li></ul><ul id="3e2c7f33-0237-801a-b4d2-e7284d44d49e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">情人</li></ul><p id="3e2c7f33-0237-805d-887a-c23b117f41c0" class="" dir="auto">等情緒化語言來包裝。</p><p id="3e2c7f33-0237-8071-922c-e2e925976b22" class="" dir="auto">因此可以理解為：</p><blockquote id="3e2c7f33-0237-8096-a8ec-e7d7a33f1ec8" class="" dir="auto"><strong>情人茶＝情緒型命名</strong></blockquote><p id="3e2c7f33-0237-8012-856d-c85f3b87973c" class="" dir="auto">讓產品不只是原料組合，而多了一層故事與情境。</p><hr id="3e2c7f33-0237-8032-a837-ccc3594a8e0e" dir="auto"/><h1 id="3e2c7f33-0237-8038-a003-c16e7e3d43d7" class="" dir="auto">八、50嵐 × 一卡通聯名</h1><p id="3e2c7f33-0237-8040-83d9-dd53a1530042" class="" dir="auto">50嵐曾與一卡通合作推出「珍奶造型一卡通」。</p><p id="3e2c7f33-0237-80a7-a4cb-e2f585b22eaa" class="" dir="auto">這次合作的重要背景之一，是因限塑政策，飲料店逐漸停止使用塑膠一次用飲料杯。</p><p id="3e2c7f33-0237-80da-aaf4-da21e1311ea2" class="" dir="auto">這項政策並不是只針對50嵐，而是影響整體飲料產業。</p><p id="3e2c7f33-0237-80c5-9acc-db7724bde3ec" class="" dir="auto">但50嵐比較特別的地方在於：</p><blockquote id="3e2c7f33-0237-800d-9d06-e4cbaca4bdd9" class="" dir="auto"><strong>過去的透明杯已經成為品牌視覺記憶的一部分。</strong></blockquote><p id="3e2c7f33-0237-802c-abf5-e266c780410e" class="" dir="auto">透明杯可以直接看到：</p><ul id="3e2c7f33-0237-80d3-ab57-c5360c71c16c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">奶茶顏色</li></ul><ul id="3e2c7f33-0237-8055-b3b3-e10277f6567c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">珍珠</li></ul><ul id="3e2c7f33-0237-80a9-8089-d3ecc018ed08" class="bulleted-list" dir="auto"><li style="list-style-type:disc">冰塊</li></ul><ul id="3e2c7f33-0237-806f-9f56-e700d2928f35" class="bulleted-list" dir="auto"><li style="list-style-type:disc">50嵐Logo</li></ul><p id="3e2c7f33-0237-8037-9612-fe8a1b468f66" class="" dir="auto">改成紙杯後，這個熟悉的品牌畫面逐漸消失。</p><p id="3e2c7f33-0237-80d3-8621-f1524a1576d0" class="" dir="auto">因此一卡通將50嵐經典透明珍奶杯做成立體收藏商品，就產生了：</p><blockquote id="3e2c7f33-0237-80bc-a106-df813b061320" class="" dir="auto"><strong>懷舊＋收藏＋品牌記憶</strong></blockquote><p id="3e2c7f33-0237-80ef-9524-c0efb02dc5d7" class="" dir="auto">的效果。</p><p id="3e2c7f33-0237-803e-90ba-cf0701421ef6" class="" dir="auto">這類合作不是單純把Logo放在商品上，而是將消費者熟悉的「50嵐珍奶」直接變成一個可以收藏的品牌符號。</p><hr id="3e2c7f33-0237-8021-bdcc-d3c4339c1a81" dir="auto"/><h1 id="3e2c7f33-0237-808d-9e40-e6b5318d18f8" class="" dir="auto">九、台北門市推薦飲品</h1><p id="3e2c7f33-0237-8016-8537-e61ede47a522" class="" dir="auto">在台北50嵐門市拍攝的推薦立牌中，可以看到店內列出的推薦飲品為：</p><ol type="1" id="3e2c7f33-0237-8072-b31f-c716717efabc" class="numbered-list" start="1" dir="auto"><li><strong>四季春＋珍波椰</strong></li></ol><ol type="1" id="3e2c7f33-0237-804c-9619-e2a158158abf" class="numbered-list" start="2" dir="auto"><li><strong>微檸檬綠</strong></li></ol><ol type="1" id="3e2c7f33-0237-8030-9369-e7db247bdd4a" class="numbered-list" start="3" dir="auto"><li><strong>芒果紅茶</strong></li></ol><ol type="1" id="3e2c7f33-0237-801a-9aea-d406f7fbff1c" class="numbered-list" start="4" dir="auto"><li>冰淇淋重焙烏龍拿鐵</li></ol><ol type="1" id="3e2c7f33-0237-8069-9548-c6fb2cd92952" class="numbered-list" start="5" dir="auto"><li>旺來綠＋椰果</li></ol><ol type="1" id="3e2c7f33-0237-80ff-b5f7-fea5c4255b8c" class="numbered-list" start="6" dir="auto"><li>荔枝烏龍＋珍珠</li></ol><p id="3e2c7f33-0237-80ec-adaf-f64828a9eca8" class="" dir="auto">這份排名比較適合稱為：</p><blockquote id="3e2c7f33-0237-80e3-86ca-fb69c8c1bf1e" class="" dir="auto"><strong>「台北門市推薦／主推品項」</strong></blockquote><p id="3e2c7f33-0237-804c-af13-c9eaa2e95865" class="" dir="auto">而不應直接理解成全台50嵐銷量排行榜。</p><p id="3e2c7f33-0237-80c2-9042-db424d268721" class="" dir="auto">從產品組合可以發現，門市刻意推薦不同類型：</p><ul id="3e2c7f33-0237-80ea-8b0a-d0a3eb2bbf5e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">茶＋多種配料</li></ul><ul id="3e2c7f33-0237-80ad-915e-e46fcae26419" class="bulleted-list" dir="auto"><li style="list-style-type:disc">清爽檸檬茶</li></ul><ul id="3e2c7f33-0237-80fd-8ebd-ed75522098de" class="bulleted-list" dir="auto"><li style="list-style-type:disc">水果茶</li></ul><ul id="3e2c7f33-0237-8019-837f-c49969e8cb0b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">奶類飲品</li></ul><ul id="3e2c7f33-0237-8080-87a1-e92c9dc5978b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">水果＋咀嚼配料</li></ul><p id="3e2c7f33-0237-803c-8e10-de4bd8ebaea3" class="" dir="auto">代表50嵐不只想強調一款招牌，而是讓不同喜好的消費者都能找到對應產品。</p><hr id="3e2c7f33-0237-8050-ab36-d96dff74ebc6" dir="auto"/><h1 id="3e2c7f33-0237-80b4-8501-e62fd6472a8f" class="" dir="auto">十、最具特色及推薦的前3名飲品</h1><p id="3e2c7f33-0237-80f6-8bb1-d2a5e74fb760" class="" dir="auto">這裡的排名不是官方銷量排行，而是以：</p><blockquote id="3e2c7f33-0237-80db-9fc5-e0c41cc2ebb6" class="" dir="auto"><strong>品牌代表性＋產品特色＋推薦程度</strong></blockquote><p id="3e2c7f33-0237-80dd-a8bf-faf5a9be9ad4" class="" dir="auto">綜合挑選。</p><h2 id="3e2c7f33-0237-80f9-a6ff-fc2dea49d195" class="" dir="auto">NO.1 四季春＋珍波椰</h2><p id="3e2c7f33-0237-803d-b5b4-e9e85dde666c" class="" dir="auto"><strong>特色：茶底＋三種配料</strong></p><p id="3e2c7f33-0237-80f6-b841-fa712b95841e" class="" dir="auto">「珍波椰」包含：</p><ul id="3e2c7f33-0237-808c-aa6e-e70c65bca7a6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">珍珠</li></ul><ul id="3e2c7f33-0237-80ef-b2e5-c876cc6a0c56" class="bulleted-list" dir="auto"><li style="list-style-type:disc">波霸</li></ul><ul id="3e2c7f33-0237-80e8-addf-e698c8b76c63" class="bulleted-list" dir="auto"><li style="list-style-type:disc">椰果</li></ul><p id="3e2c7f33-0237-802b-a816-dd8c8e41bbba" class="" dir="auto">搭配四季春茶，一杯飲料可以同時喝到茶香，也能吃到三種不同口感的配料。</p><p id="3e2c7f33-0237-8017-8fb6-d1f2fc5153a3" class="" dir="auto">它也剛好是台北門市推薦立牌的第一名。</p><h3 id="3e2c7f33-0237-80ef-a5e4-fb53d36f297a" class="" dir="auto">代表意義</h3><blockquote id="3e2c7f33-0237-805b-b897-e40b3afc0774" class="" dir="auto"><strong>最能代表50嵐「以茶為基底，再加入不同配料」的產品特色。</strong></blockquote><hr id="3e2c7f33-0237-80c3-9450-f20d9cded57e" dir="auto"/><h2 id="3e2c7f33-0237-8031-ae04-f4280ef19f04" class="" dir="auto">NO.2 波霸奶茶</h2><p id="3e2c7f33-0237-809d-a778-cbc7225ad164" class="" dir="auto">波霸奶茶是50嵐長期的經典飲品之一。</p><p id="3e2c7f33-0237-803b-b7bf-d068065782b8" class="" dir="auto">大顆波霸搭配奶茶，是台灣早期手搖飲很具代表性的組合。</p><p id="3e2c7f33-0237-80b3-952c-e28a989d4959" class="" dir="auto">50嵐也特別將：</p><ul id="3e2c7f33-0237-8053-9608-d547eef03894" class="bulleted-list" dir="auto"><li style="list-style-type:disc">珍珠</li></ul><ul id="3e2c7f33-0237-8072-9d38-ce31248684c2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">波霸</li></ul><p id="3e2c7f33-0237-80c6-af22-cef853215322" class="" dir="auto">區分成不同大小，形成自己的產品特色。</p><h3 id="3e2c7f33-0237-8064-8a17-ee01c0e3ff10" class="" dir="auto">代表意義</h3><blockquote id="3e2c7f33-0237-8012-824b-d2a630097516" class="" dir="auto"><strong>最能代表50嵐經典形象與台灣傳統手搖飲文化。</strong></blockquote><hr id="3e2c7f33-0237-80a5-8477-d1e5e03a15a5" dir="auto"/><h2 id="3e2c7f33-0237-807f-b097-da8478e734d8" class="" dir="auto">NO.3 8冰綠</h2><p id="3e2c7f33-0237-8006-99e0-d6217e306ce1" class="" dir="auto">8冰綠以：</p><blockquote id="3e2c7f33-0237-8057-baed-facc4be0e05c" class="" dir="auto"><strong>金桔＋梅醬＋綠茶</strong></blockquote><p id="3e2c7f33-0237-80ab-b471-f349076a447b" class="" dir="auto">形成酸甜、清爽的風味。</p><p id="3e2c7f33-0237-8052-8b49-d6c8b88c1aee" class="" dir="auto">除了味道之外，「8冰綠」這個名字本身就非常有辨識度，比直接用原料命名更容易被記住。</p><h3 id="3e2c7f33-0237-80a7-95ae-e072d188daab" class="" dir="auto">代表意義</h3><blockquote id="3e2c7f33-0237-8088-a66f-dca5d5272bb7" class="" dir="auto"><strong>最能代表50嵐特殊命名與綠茶產品延伸的特色。</strong></blockquote><hr id="3e2c7f33-0237-801f-a625-c6acf0c13aa2" dir="auto"/><h2 id="3e2c7f33-0237-8065-9fd5-ecce7ff94260" class="" dir="auto">三款飲品的代表性整理</h2><table id="3e2c7f33-0237-80d4-bcd9-f9a61e03cf81" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="3e2c7f33-0237-80ec-a227-dc80a8505219" dir="ltr"><th id="|jR[" class="simple-table-header-color simple-table-header">飲品</th><th id="sc}S" class="simple-table-header-color simple-table-header">代表特色</th></tr></thead><tbody><tr id="3e2c7f33-0237-804c-86ac-c02f0451412b" dir="ltr"><td id="|jR[" class="">四季春＋珍波椰</td><td id="sc}S" class="">茶底＋多種配料</td></tr><tr id="3e2c7f33-0237-8082-ae9a-cb2f5dcfee5e" dir="ltr"><td id="|jR[" class="">波霸奶茶</td><td id="sc}S" class="">經典台灣手搖飲</td></tr><tr id="3e2c7f33-0237-80ac-abba-f2f85fb09023" dir="ltr"><td id="|jR[" class="">8冰綠</td><td id="sc}S" class="">特殊命名＋綠茶延伸</td></tr></tbody></table><hr id="3e2c7f33-0237-8094-9558-d7d8b26b0ead" dir="auto"/><h1 id="3e2c7f33-0237-8011-84a4-c1a37daed9ef" class="" dir="auto">十一、官方推薦與「品牌代表飲品」的差別</h1><p id="3e2c7f33-0237-80f5-ac43-f65cae58023f" class="" dir="auto">台北門市推薦前三名為：</p><ol type="1" id="3e2c7f33-0237-80c3-81e3-c35a30cc2a52" class="numbered-list" start="1" dir="auto"><li>四季春＋珍波椰</li></ol><ol type="1" id="3e2c7f33-0237-80a8-8c4b-da536c181c44" class="numbered-list" start="2" dir="auto"><li>微檸檬綠</li></ol><ol type="1" id="3e2c7f33-0237-801d-8f46-cdc2b4421587" class="numbered-list" start="3" dir="auto"><li>芒果紅茶</li></ol><p id="3e2c7f33-0237-802e-943b-d6485808e2db" class="" dir="auto">而本次分析挑選的品牌代表前三名則是：</p><ol type="1" id="3e2c7f33-0237-8043-ba57-c8f81cb1369a" class="numbered-list" start="1" dir="auto"><li>四季春＋珍波椰</li></ol><ol type="1" id="3e2c7f33-0237-803a-9b7b-d20c0ed29bd2" class="numbered-list" start="2" dir="auto"><li>波霸奶茶</li></ol><ol type="1" id="3e2c7f33-0237-80bb-b2e0-ce29db168d01" class="numbered-list" start="3" dir="auto"><li>8冰綠</li></ol><p id="3e2c7f33-0237-803a-adce-d19b17788854" class="" dir="auto">兩者的差別在於評選標準不同。</p><h3 id="3e2c7f33-0237-80c1-9852-c2c15414b358" class="" dir="auto">門市推薦</h3><p id="3e2c7f33-0237-8082-8566-c16d65821597" class="" dir="auto">比較偏向：</p><blockquote id="3e2c7f33-0237-80cc-9dda-d1cdcbe9f530" class="" dir="auto"><strong>目前希望消費者注意、嘗試的產品</strong></blockquote><p id="3e2c7f33-0237-80ce-9ca0-c53349a7d521" class="" dir="auto">可能會考量：</p><ul id="3e2c7f33-0237-80c8-858d-cf0f71bea6e9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">當期主推</li></ul><ul id="3e2c7f33-0237-808b-9944-eeec3b857ec8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">季節感</li></ul><ul id="3e2c7f33-0237-80c0-941d-cc4e30a4975a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">新口味</li></ul><ul id="3e2c7f33-0237-8053-951d-cde8b618f629" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不同消費者需求</li></ul><h3 id="3e2c7f33-0237-80ad-9f04-dbbe056a28a8" class="" dir="auto">品牌代表飲品</h3><p id="3e2c7f33-0237-8044-8d05-cd83e84301f6" class="" dir="auto">比較偏向：</p><blockquote id="3e2c7f33-0237-8029-aaea-ebeaa03a52b0" class="" dir="auto"><strong>最能呈現50嵐品牌歷史、產品特色與記憶點的品項</strong></blockquote><p id="3e2c7f33-0237-806c-95d4-f0bfa419223f" class="" dir="auto">所以波霸奶茶與8冰綠即使沒有出現在門市推薦第二、第三名，仍具有較強的品牌代表性。</p><hr id="3e2c7f33-0237-806a-9da5-eb2542dd3937" dir="auto"/><h1 id="3e2c7f33-0237-80ce-9db4-c9edd27fc007" class="" dir="auto">十二、個人消費經驗</h1><p id="3e2c7f33-0237-80c0-87bd-d1d4b60de844" class="" dir="auto">我自己去50嵐最常購買的是：</p><blockquote id="3e2c7f33-0237-8034-b58e-cbfadd1846f9" class="" dir="auto"><strong>綠茶拿鐵</strong></blockquote><p id="3e2c7f33-0237-80c6-a918-faa0cc31e6cd" class="" dir="auto">這個選擇也很能反映50嵐品牌的變化。</p><p id="3e2c7f33-0237-8032-b348-ed74bb9c5b93" class="" dir="auto">綠茶拿鐵將50嵐早期「綠茶專賣」的茶底特色，與後來流行的鮮奶茶類結合。</p><p id="3e2c7f33-0237-80f9-b6fd-f187975a7eed" class="" dir="auto">相比奶茶，它茶感比較明顯；相比純綠茶，又多了奶香與口感厚度。</p><p id="3e2c7f33-0237-80b5-b535-c948f43279d5" class="" dir="auto">因此可以說：</p><blockquote id="3e2c7f33-0237-80a3-b29b-ef728c986d8c" class="" dir="auto"><strong>50嵐現在吸引消費者的不一定是單一招牌商品，而是穩定的茶底，以及茶與牛奶、水果、配料等不同元素的組合。</strong></blockquote><hr id="3e2c7f33-0237-805a-888b-e2171414a0b0" dir="auto"/><h1 id="3e2c7f33-0237-80c4-93df-ca09dd59e206" class="" dir="auto">十三、AI對話重點節錄</h1><h3 id="3e2c7f33-0237-80b3-af8f-efc276d1cd19" class="" dir="auto">1. 品牌名稱與Logo</h3><p id="3e2c7f33-0237-8009-8768-ee96cfc56684" class="" dir="auto"><strong>我：</strong></p><p id="3e2c7f33-0237-8058-a48f-c16ebc1fff8d" class="" dir="auto">為什麼叫50嵐？和Logo有什麼關係？</p><p id="3e2c7f33-0237-801d-aee4-e02f06de37b7" class="" dir="auto"><strong>AI：</strong></p><p id="3e2c7f33-0237-8027-a4b5-cb2e54774e73" class="" dir="auto">50嵐名稱來自「五十嵐」，並將「五十」簡化成數字「50」。Logo沒有使用飲料杯或茶葉等圖像，而是直接把「50嵐」做成品牌主視覺。</p><p id="3e2c7f33-0237-80e7-88d5-f0871dedf026" class="" dir="auto"><strong>討論重點：</strong></p><blockquote id="3e2c7f33-0237-80db-aa65-f941a6ab1db0" class="" dir="auto"><strong>品牌名稱本身就是Logo。</strong></blockquote><hr id="3e2c7f33-0237-8022-854b-fa075f47228e" dir="auto"/><h3 id="3e2c7f33-0237-8068-a3e1-fd5595882db7" class="" dir="auto">2. 「嵐」與「藍色」</h3><p id="3e2c7f33-0237-8040-9777-cd70f56cbe49" class="" dir="auto"><strong>我：</strong></p><p id="3e2c7f33-0237-8005-a213-d709ae28dcda" class="" dir="auto">是因為「嵐」和「藍」同音，所以使用藍色嗎？</p><p id="3e2c7f33-0237-8096-ba17-cc0da35645e9" class="" dir="auto"><strong>AI：</strong></p><p id="3e2c7f33-0237-8068-9789-f6e4885bd703" class="" dir="auto">目前沒有資料能證明這是最初的設計原因，但「嵐／藍」的同音確實會形成自然的色彩聯想。</p><p id="3e2c7f33-0237-800f-9822-d6ec0d55c032" class="" dir="auto"><strong>討論重點：</strong></p><blockquote id="3e2c7f33-0237-803d-a1b8-ea2b14998dbd" class="" dir="auto"><strong>可以作為設計解讀，但不能直接當作官方命名或配色理由。</strong></blockquote><hr id="3e2c7f33-0237-80f5-abf5-e701df95eea5" dir="auto"/><h3 id="3e2c7f33-0237-8085-901a-cdec7e97a763" class="" dir="auto">3. 黃藍配色的品牌記憶</h3><p id="3e2c7f33-0237-8075-860f-db807c8d8e01" class="" dir="auto"><strong>我：</strong></p><p id="3e2c7f33-0237-80ad-bf0f-d290bb8a9665" class="" dir="auto">黃色和藍色為什麼能讓消費者留下深刻印象？</p><p id="3e2c7f33-0237-808b-94d9-d34b1c7c7ea8" class="" dir="auto"><strong>AI：</strong></p><p id="3e2c7f33-0237-800a-9e08-c0d99d03b515" class="" dir="auto">真正產生記憶的關鍵不只是顏色，而是「高對比＋簡單＋長期重複」。</p><p id="3e2c7f33-0237-8069-aa1d-ebc469823977" class="" dir="auto"><strong>討論重點：</strong></p><blockquote id="3e2c7f33-0237-8068-bc19-edd333508f84" class="" dir="auto"><strong>品牌色經過長期使用後，會從「顏色」變成「品牌符號」。</strong></blockquote><hr id="3e2c7f33-0237-80ba-a475-f4ecbf78cd0e" dir="auto"/><h3 id="3e2c7f33-0237-80ac-947a-da4fc8ec35cc" class="" dir="auto">4. 「綠茶連鎖專賣店」定位</h3><p id="3e2c7f33-0237-801f-95e5-c73fa979324a" class="" dir="auto"><strong>我：</strong></p><p id="3e2c7f33-0237-80f6-b429-fdcc397143ee" class="" dir="auto">但感覺大家去50嵐不一定是買綠茶。</p><p id="3e2c7f33-0237-80dc-b004-f589615ce051" class="" dir="auto"><strong>AI：</strong></p><p id="3e2c7f33-0237-8001-abda-ea095b1ced77" class="" dir="auto">這代表50嵐的品牌已從早期「綠茶專賣」擴大成完整手搖茶飲品牌，品牌識別甚至已經超越原本的產品定位。</p><p id="3e2c7f33-0237-80ab-a82c-d7ff4d7540ff" class="" dir="auto"><strong>討論重點：</strong></p><blockquote id="3e2c7f33-0237-80b9-a946-c5bf2ea99a0e" class="" dir="auto"><strong>從產品定位，逐漸轉變成品牌本身就是記憶點。</strong></blockquote><hr id="3e2c7f33-0237-8066-bc77-ea1b312c05bc" dir="auto"/><h3 id="3e2c7f33-0237-80cf-913c-e3c08696c20d" class="" dir="auto">5. 情人茶與8冰綠</h3><p id="3e2c7f33-0237-8008-a3c9-f102bf5f2caf" class="" dir="auto"><strong>我：</strong></p><p id="3e2c7f33-0237-80d1-b663-e94402244093" class="" dir="auto">為什麼叫情人茶？為什麼叫8冰綠？</p><p id="3e2c7f33-0237-8026-9093-c2e18bf1a9e0" class="" dir="auto"><strong>AI：</strong></p><p id="3e2c7f33-0237-808e-a7ca-fa97ab47585e" class="" dir="auto">8冰綠偏向視覺型命名；情人茶則可以從酸甜口味延伸到戀愛意象，形成情緒型命名。</p><p id="3e2c7f33-0237-8004-8335-dcae35e573b1" class="" dir="auto"><strong>討論重點：</strong></p><blockquote id="3e2c7f33-0237-80a4-b274-e7d88ad11951" class="" dir="auto"><strong>商品名稱不只是描述原料，也可以創造故事與記憶。</strong></blockquote><hr id="3e2c7f33-0237-80ec-a72c-e7d37d205007" dir="auto"/><h3 id="3e2c7f33-0237-80aa-bde8-c37f8f2d61ce" class="" dir="auto">6. 最具特色的前三名</h3><p id="3e2c7f33-0237-8090-a9f1-e1f0637836a5" class="" dir="auto"><strong>我：</strong></p><p id="3e2c7f33-0237-8078-a77e-ffc6e696a0b9" class="" dir="auto">為什麼不是照官方推薦的NO.2微檸檬綠、NO.3芒果紅茶？</p><p id="3e2c7f33-0237-8012-867c-f2b7877934c3" class="" dir="auto"><strong>AI：</strong></p><p id="3e2c7f33-0237-80f2-8213-cb3f3134696a" class="" dir="auto">因為「官方主推」和「品牌代表性」是兩套不同標準。官方榜單偏向目前希望推廣的品項；品牌代表飲品則著重歷史、特色與辨識度。</p><p id="3e2c7f33-0237-8023-9799-fab2b4f32ca1" class="" dir="auto"><strong>討論重點：</strong></p><blockquote id="3e2c7f33-0237-8064-9952-e7f6b564ef72" class="" dir="auto"><strong>「目前主推」不等於「最能代表品牌」。</strong></blockquote><hr id="3e2c7f33-0237-80a2-9e34-f0b3823c850e" dir="auto"/><h1 id="3e2c7f33-0237-805d-8919-e68f73aa68ef" class="" dir="auto">十四、心得</h1><p id="3e2c7f33-0237-8034-9b23-e7cea36131d4" class="" dir="auto">選擇50嵐作為本次的分析是因為每當提到手搖飲品牌時，我第一個想到的往往就是50嵐，因此也讓我開始好奇，為什麼這個品牌會在我的腦海中留下這麼深的印象。</p><p id="3e2c7f33-0237-8027-a339-e0be3a135c18" class="" dir="auto">透過和AI的討論後，我發現50嵐的品牌設計其實沒有使用非常複雜的視覺元素，而是透過「高對比、簡單、長期重複」建立辨識度。像是鮮明的黃色與藍色、簡單直接的招牌設計，以及多年來維持相近的品牌形象，都讓消費者在日常生活中不斷接觸並累積記憶。讓我發現一提到手搖飲就想到50嵐並不只是因為常常看到它，而是品牌長期一致的視覺設計已經在不知不覺中形成很深的印象。</p><p id="3e2c7f33-0237-8046-8984-e48ae893f212" class="" dir="auto">另外，和AI討論很有趣的一點是在談到50嵐的藍色時，我突然想到「藍」和「嵐」讀音很接近，因此直接問AI這兩者之間是不是有關係。讓討論不只停留在顏色好不好看，而是進一步思考品牌名稱、發音和視覺之間是否可能產生聯想。即使這不一定是品牌官方刻意設計的關係，這種聯想本身也讓我更容易記住50嵐。</p><hr id="3e2c7f33-0237-8093-a505-d3712155c70d" dir="auto"/><h1 id="3e2c7f33-0237-80b8-a69f-e8f2077454be" class="" dir="auto">十五、生成圖卡</h1><figure id="3e2c7f33-0237-80c5-a3f7-f8a871adc892" class="image" data-notion-image="%E4%BD%9C%E6%A5%AD2/ChatGPT_Image_2026%E5%B9%B49%E6%9C%8821%E6%97%A5_%E4%B8%8B%E5%8D%8803_11_05.png" dir="ltr"><a href="%E4%BD%9C%E6%A5%AD2/ChatGPT_Image_2026%E5%B9%B49%E6%9C%8821%E6%97%A5_%E4%B8%8B%E5%8D%8803_11_05.png"><img style="width:691.9921875px" src="%E4%BD%9C%E6%A5%AD2/ChatGPT_Image_2026%E5%B9%B49%E6%9C%8821%E6%97%A5_%E4%B8%8B%E5%8D%8803_11_05.png"/></a></figure><h1 id="3e2c7f33-0237-8015-906a-df114c9b4327" class="" dir="auto">十六、AI對話連結</h1><p id="3e2c7f33-0237-8085-9601-d0dff64ffb80" class="" dir="auto"><a href="https://chatgpt.com/share/6ab0d93d-56d8-83e9-9495-4882d6c150a1">https://chatgpt.com/share/6ab0d93d-56d8-83e9-9495-4882d6c150a1</a></p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
