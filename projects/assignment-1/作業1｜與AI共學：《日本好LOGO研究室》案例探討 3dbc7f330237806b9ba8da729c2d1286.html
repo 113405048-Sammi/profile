@@ -1,0 +1,814 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>作業1｜與AI共學：《日本好LOGO研究室》案例探討</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="3dbc7f33-0237-806b-9ba8-da729c2d1286" class="page sans"><header><h1 class="page-title" dir="auto"><strong>作業1｜與AI共學：《日本好LOGO研究室》案例探討</strong></h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h1 id="3dbc7f33-0237-80fb-af26-c39388f5978e" class="" dir="auto">DAISO Logo 設計案例整理</h1><h2 id="3dbc7f33-0237-8030-b2a8-efd522ddf92a" class="" dir="auto">01 Logo 設計核心概念</h2><p id="3dbc7f33-0237-808a-a1de-d681fcb8a3c9" class="" dir="auto">DAISO 新版 Logo 的核心視覺，是將字母 <strong>A 轉化成向上的箭頭造型</strong>。</p><p id="3dbc7f33-0237-80a1-b046-fc3d4ac6dab0" class="" dir="auto">這個設計不只是單純把箭頭放進 Logo，而是把「箭頭」發展成整套品牌識別的核心視覺元素。</p><p id="3dbc7f33-0237-806f-8049-da2e42dab2a9" class="" dir="auto">可以理解成：</p><p id="3dbc7f33-0237-8025-9b66-f4a30ae60db9" class="" dir="auto"><strong>字母 A → 箭頭化 → 核心圖形 → 延伸成完整品牌視覺系統</strong></p><p id="3dbc7f33-0237-8025-8d85-eb59851a2ecf" class="" dir="auto">因此，DAISO 的 Logo 可以視為一種：</p><blockquote id="3dbc7f33-0237-80ec-95c9-d7a332340abb" class="" dir="auto"><strong>以箭頭作為核心視覺母題（visual motif），建立品牌視覺邏輯。</strong></blockquote><hr id="3dbc7f33-0237-8005-bdec-f951dedec419" dir="auto"/><h2 id="3dbc7f33-0237-80b3-afc7-e94c92b419e0" class="" dir="auto">02 與AI的討論重點節錄</h2><hr id="3dbc7f33-0237-802d-bd47-cfdaac8cbd68" dir="auto"/><h3 id="3dbc7f33-0237-8012-a455-e2dc086a1481" class="" dir="auto">問題一</h3><p id="3dbc7f33-0237-8086-bfd5-c00d62f12829" class="" dir="auto">我：所以這個品牌的LOGO是運用箭頭做視覺邏輯嗎？</p><p id="3dbc7f33-0237-80af-a287-d5fd756802aa" class="" dir="auto">AI：對，可以這樣理解。DAISO 這套品牌識別的核心視覺邏輯，就是把「箭頭」當成主要的視覺元素來發展。</p><p id="3dbc7f33-0237-80a7-9140-c83d5fe6ae30" class="" dir="auto">更精確地說，它不是單純「放一個箭頭進 LOGO」，而是先把 <strong>DAISO 的 A 轉化成向上的箭頭造型</strong>，再把這個造型延伸成整套品牌語言。你在截圖裡可以看到，箭頭會重複、放大、排列，出現在海報、店面、制服、包裝等地方。</p><p id="3dbc7f33-0237-80ad-a983-ea46c886fdad" class="" dir="auto">所以可以把它理解成：</p><blockquote id="3dbc7f33-0237-8039-940f-edc685bf9b4a" class="" dir="auto"><strong>字母 A → 箭頭化 → 成為品牌的核心圖形 → 延伸成整套視覺系統</strong></blockquote><h3 id="3dbc7f33-0237-8074-bccf-d2a23cd7dff7" class="" dir="auto">問題二</h3><p id="3dbc7f33-0237-80fe-89ef-d92862f4bbc2" class="" dir="auto">我：有沒有其他的案例也是透過箭頭</p><p id="3dbc7f33-0237-8090-a19e-d75e4bf75b0c" class="" dir="auto">AI：有，而且不少品牌都會把「箭頭」當成核心視覺邏輯。和 DAISO 類似的地方，在於箭頭不只是裝飾，而是直接承擔「方向、移動、成長、連結」等品牌意義。</p><ul id="3dbc7f33-0237-808f-816e-c02715ff8f86" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Amazon</strong>：Logo 下方的箭頭從 <strong>A 指向 Z</strong>，一方面像笑臉，一方面代表「從 A 到 Z，什麼都有」。</li></ul><ul id="3dbc7f33-0237-8098-9636-ef09506bef63" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>FedEx</strong>：在 <strong>E 與 x 之間藏了一個白色箭頭</strong>，象徵速度、運送、方向與效率。這是很經典的負空間設計。</li></ul><ul id="3dbc7f33-0237-802c-96ad-f229ac18f58f" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Subway</strong>：字標兩端都有箭頭，帶有「進入／離開、快速移動」的感覺，也呼應交通與快速餐飲的概念。</li></ul><ul id="3dbc7f33-0237-8099-a77e-dd0432a88c53" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Citroën</strong>：雙人字形／雙箭頭是品牌最具辨識度的符號，源自齒輪結構，也形成「向上、機械、動態」的視覺印象。</li></ul><ul id="3dbc7f33-0237-8051-b325-edc599aaa892" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Chevron</strong>：品牌名稱本身就與 V 字形、箭頭狀圖形有關，因此整體識別具有明確的方向性與能源流動感。</li></ul><h3 id="3dbc7f33-0237-804b-b03c-faba526526b8" class="" dir="auto">問題三</h3><p id="3dbc7f33-0237-80ae-961c-e61e12b81a46" class="" dir="auto">我：以前DAISO的LOGO和新的概念是一樣的嗎？</p><p id="3dbc7f33-0237-80bd-8ff2-c22101d3b0e7" class="" dir="auto">AI：不太一樣。<strong>以前的 DAISO Logo 主要功能偏向「讓人認出這是大創」；2019 年更新後的新 Logo，才明確把「A／三箭頭」發展成具有品牌理念的核心視覺系統。</strong></p><p id="3dbc7f33-0237-80bc-991e-d12978034466" class="" dir="auto">DAISO 官方指出，2019 年為了建立全球統一的企業識別（CI），重新設計 Logo，把「DAISO」中的 <strong>A 設計成向上的箭頭形狀</strong>，並稱為「Three Arrows（三箭頭）」。官方賦予它的概念是「讓人們的生活更加豐富」以及「持續更新人們的生活」。</p><p id="3dbc7f33-0237-8087-a862-d519034b38c5" class="" dir="auto">所以可以這樣比較：</p><table id="3dbc7f33-0237-80b4-885d-d5eac30c1881" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="3dbc7f33-0237-80e9-aef1-f2415c27f32f" dir="ltr"><th id="h|Pn" class="simple-table-header-color simple-table-header">舊 Logo</th><th id="j=r;" class="simple-table-header-color simple-table-header">2019 新 Logo</th></tr></thead><tbody><tr id="3dbc7f33-0237-8083-8b4f-d5daf39ff458" dir="ltr"><td id="h|Pn" class="">主要是 DAISO 的文字識別</td><td id="j=r;" class="">A 被轉化成箭頭</td></tr><tr id="3dbc7f33-0237-803e-8e30-e749123098f0" dir="ltr"><td id="h|Pn" class="">重點在品牌名稱辨識</td><td id="j=r;" class="">加入「向上、更新生活」的意義</td></tr><tr id="3dbc7f33-0237-80cb-bbf4-f6fac12a13c7" dir="ltr"><td id="h|Pn" class="">圖形延伸性較弱</td><td id="j=r;" class="">箭頭可以獨立成為品牌圖形</td></tr><tr id="3dbc7f33-0237-80c8-b85a-d812892ba07d" dir="ltr"><td id="h|Pn" class="">比較像單一 Logo</td><td id="j=r;" class="">發展成完整的視覺識別系統</td></tr><tr id="3dbc7f33-0237-80ad-9cbf-de4cae5b5759" dir="ltr"><td id="h|Pn" class="">各地品牌呈現較不一致</td><td id="j=r;" class="">強調全球統一 CI</td></tr></tbody></table><p id="3dbc7f33-0237-8023-ac3d-dfc18034235b" class="" dir="auto">尤其你書中的圖片很能看出這個差異：新版不是只把招牌上的字換掉，而是把「箭頭」大量延伸到<strong>店面、購物袋、制服、膠帶、海報、商品宣傳</strong>。DAISO 自己也說，2019 年改版的重要目的之一，就是建立世界共通的品牌識別。</p><hr id="3dbc7f33-0237-805e-9ffc-cb4b0ca6345e" dir="auto"/><h2 id="3dbc7f33-0237-80c1-b091-f530976d8c84" class="" dir="auto">04｜AI對話連結</h2><p id="3dbc7f33-0237-80af-aa3d-f7ce99c6addd" class="" dir="auto">ChatGPT完整對話：<a href="https://chatgpt.com/share/6aa78b27-5590-83e9-bfc7-5874d536fe42">https://chatgpt.com/share/6aa78b27-5590-83e9-bfc7-5874d536fe42</a></p><hr id="3dbc7f33-0237-8039-bf79-cf269b86292a" dir="auto"/><h2 id="3dbc7f33-0237-80ee-b55d-ed07ad6e53ba" class="" dir="auto">05｜AI生成圖卡</h2><figure id="3dbc7f33-0237-8091-80c3-c7ddc3340b3e" class="image" data-notion-image="%E4%BD%9C%E6%A5%AD1%EF%BD%9C%E8%88%87AI%E5%85%B1%E5%AD%B8%EF%BC%9A%E3%80%8A%E6%97%A5%E6%9C%AC%E5%A5%BDLOGO%E7%A0%94%E7%A9%B6%E5%AE%A4%E3%80%8B%E6%A1%88%E4%BE%8B%E6%8E%A2%E8%A8%8E/ChatGPT_Image_2026%E5%B9%B49%E6%9C%8814%E6%97%A5_%E4%B8%8B%E5%8D%8801_46_58.png" dir="ltr"><a href="%E4%BD%9C%E6%A5%AD1%EF%BD%9C%E8%88%87AI%E5%85%B1%E5%AD%B8%EF%BC%9A%E3%80%8A%E6%97%A5%E6%9C%AC%E5%A5%BDLOGO%E7%A0%94%E7%A9%B6%E5%AE%A4%E3%80%8B%E6%A1%88%E4%BE%8B%E6%8E%A2%E8%A8%8E/ChatGPT_Image_2026%E5%B9%B49%E6%9C%8814%E6%97%A5_%E4%B8%8B%E5%8D%8801_46_58.png"><img style="width:703.9921875px" src="%E4%BD%9C%E6%A5%AD1%EF%BD%9C%E8%88%87AI%E5%85%B1%E5%AD%B8%EF%BC%9A%E3%80%8A%E6%97%A5%E6%9C%AC%E5%A5%BDLOGO%E7%A0%94%E7%A9%B6%E5%AE%A4%E3%80%8B%E6%A1%88%E4%BE%8B%E6%8E%A2%E8%A8%8E/ChatGPT_Image_2026%E5%B9%B49%E6%9C%8814%E6%97%A5_%E4%B8%8B%E5%8D%8801_46_58.png"/></a></figure><hr id="3dbc7f33-0237-8033-aec2-e95e639b4391" dir="auto"/><h2 id="3dbc7f33-0237-80ed-ad85-d48120fa7a45" class="" dir="auto">06｜我的心得</h2><p id="3dbc7f33-0237-8028-8f2e-c437bd496f0b" class="" dir="auto">原本只注意到DAISOLOGO簡潔，但進一步觀察後，發現其中的線條與箭頭具有方向性的視覺效果。箭頭不只是造型元素，也能對應品牌強調的商品、物流與店鋪概念，使LOGO從單純的識別符號，延伸成品牌理念的視覺化表現。</p><p id="3dbc7f33-0237-80bc-963a-db89fb43c75e" class="" dir="auto">透過AI提問的過程，也發現分析LOGO不能只看「好不好看」，而是可以從形狀、方向、排列方式，以及品牌想傳達的價值去理解設計背後的邏輯。</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
