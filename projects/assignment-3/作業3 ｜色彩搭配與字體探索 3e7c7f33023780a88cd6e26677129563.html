@@ -1,0 +1,816 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>作業3 ｜色彩搭配與字體探索</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="3e7c7f33-0237-80a8-8cd6-e26677129563" class="page sans"><header><h1 class="page-title" dir="auto"><strong>作業3 ｜色彩搭配與字體探索</strong></h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h1 id="3e7c7f33-0237-80a3-820c-e7dfca61b294" class="" dir="auto">字體與配色案例分析：芫荽 ×《蠟筆小新》</h1><h2 id="3e7c7f33-0237-800e-ba38-e89adffbfc66" class="" dir="auto">一、字體案例：芫荽 Iansui</h2><h3 id="3e7c7f33-0237-80b1-b11f-d187cfc6b9e5" class="" dir="auto">1. 芫荽是什麼？</h3><p id="3e7c7f33-0237-807e-a689-c81103779130" class="" dir="auto">「芫荽 Iansui」是一套以繁體中文使用情境為核心的開源硬筆楷書字型。</p><p id="3e7c7f33-0237-8078-a4f2-fab4298fc11b" class="" dir="auto">它以日本 Fontworks 的 Klee One 為基礎進行改作，並針對台灣繁體中文的使用方式進行調整。</p><hr id="3e7c7f33-0237-804b-ad9e-dcd8e7ce3455" dir="auto"/><h3 id="3e7c7f33-0237-8013-b93b-faca1afb9853" class="" dir="auto">2. 芫荽的設計特色</h3><p id="3e7c7f33-0237-8005-a8a0-f4d8bc0e1d9b" class="" dir="auto">芫荽最大的特色不是只有「好看」，而是把字型做得更符合台灣人的書寫與閱讀習慣。</p><p id="3e7c7f33-0237-80d8-a52d-eaa28c2ec10b" class="" dir="auto">主要特色包括：</p><ul id="3e7c7f33-0237-808f-a7f1-e0304bdcc0e6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">調整部分字形，使其更接近台灣常用字形</li></ul><ul id="3e7c7f33-0237-80e7-b97c-e258a16a777f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">補充繁體中文所需要的字</li></ul><ul id="3e7c7f33-0237-800d-8ec5-e6d71ff39e87" class="bulleted-list" dir="auto"><li style="list-style-type:disc">支援部分台語、客語用字</li></ul><ul id="3e7c7f33-0237-80bd-8687-dbd29183283e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">調整標點符號與中文排版習慣</li></ul><ul id="3e7c7f33-0237-804e-93f8-c5135a81716c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">保留硬筆書寫的感覺</li></ul><p id="3e7c7f33-0237-80e5-bc07-fed263bc98b0" class="" dir="auto">因此它看起來不像黑體那麼機械，也不像傳統毛筆楷書那麼正式，而是比較有：</p><p id="3e7c7f33-0237-80bf-b387-cb99af48c040" class="" dir="auto"><strong>親切感、書寫感、生活感。</strong></p><hr id="3e7c7f33-0237-8092-a3b3-f32e5e0b7cf5" dir="auto"/><h3 id="3e7c7f33-0237-8083-8f9c-e5ad20e9c4c7" class="" dir="auto">3. 為什麼叫「芫荽」？</h3><p id="3e7c7f33-0237-805b-89ba-ce298fc76e70" class="" dir="auto">「芫荽」就是香菜。</p><p id="3e7c7f33-0237-801e-8e90-d78d753b79a7" class="" dir="auto">這個名稱很生活化，也帶有明顯的台灣在地感。</p><p id="3e7c7f33-0237-8015-9684-eece87ed31fa" class="" dir="auto">英文名稱 <strong>Iansui</strong> 也可以和「芫荽」的台語讀音產生連結。</p><p id="3e7c7f33-0237-800d-b939-c0267f612f28" class="" dir="auto">不過，目前並沒有明確資料證明作者為什麼一定選擇「芫荽」，而不是其他食物，所以比較安全的說法是：</p><blockquote id="3e7c7f33-0237-801d-9e5e-ea3f187543b9" class="" dir="auto">「芫荽」這個名字本身具有生活感與在地感，和這套字型強調台灣繁體中文使用情境的方向相互呼應。</blockquote><hr id="3e7c7f33-0237-80e6-a334-e5f5250b3bff" dir="auto"/><h3 id="3e7c7f33-0237-8067-aa53-c7ee0e12f504" class="" dir="auto">4. 為什麼不是其他食物？</h3><p id="3e7c7f33-0237-8057-9849-c49830696e0f" class="" dir="auto">可以從命名效果來理解：</p><ul id="3e7c7f33-0237-8010-a9e9-df9527124d4a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">「芫荽」是漢字詞，很適合直接作為中文字型名稱</li></ul><ul id="3e7c7f33-0237-8037-bb1a-f12f3851aecf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">名稱短、辨識度高</li></ul><ul id="3e7c7f33-0237-8015-bebc-fd1a0906bc28" class="bulleted-list" dir="auto"><li style="list-style-type:disc">很有台灣日常生活感</li></ul><ul id="3e7c7f33-0237-80ef-ad43-ceb4ed1acff4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">可以直接轉成 Iansui，方便形成中英文名稱</li></ul><ul id="3e7c7f33-0237-801f-ae82-da0420912c8a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不會像「珍珠奶茶」或「滷肉飯」那麼像食品品牌</li></ul><p id="3e7c7f33-0237-80b3-b973-c70a01292360" class="" dir="auto">因此「芫荽」比較像是一個有個性的設計名稱，而不只是食物名稱。</p><hr id="3e7c7f33-0237-802a-b7c2-f6eb162c5b13" dir="auto"/><h3 id="3e7c7f33-0237-80c9-926a-ddf8b255d2ed" class="" dir="auto">5. 生活中的實際案例</h3><h4 id="3e7c7f33-0237-80cf-afb7-ff946ab974c4" class="" dir="auto">LINE 手機版</h4><p id="3e7c7f33-0237-8081-9b8f-ec0497a83a95" class="" dir="auto">LINE 曾將「芫荽」加入手機版可選字型。</p><p id="3e7c7f33-0237-80b3-895c-dfaaf03d8bfb" class="" dir="auto">使用者套用後，聊天室、功能選單等介面文字都可以顯示成芫荽字型。</p><p id="3e7c7f33-0237-80a1-b210-ebfed0213dc3" class="" dir="auto">這個案例很重要，因為它代表：</p><blockquote id="3e7c7f33-0237-80a4-9bc1-c72397118ea5" class="" dir="auto">芫荽不只是設計師使用的字型，而是真的進入一般人的日常數位生活。</blockquote><p id="3e7c7f33-0237-80a6-85ed-ca25bc3e2686" class="" dir="auto">此外，芫荽對台語、客語等本土語言字形的支援，也讓它具有文化與語言上的功能。</p><hr id="3e7c7f33-0237-80ff-992b-d409515fae5d" dir="auto"/><h3 id="3e7c7f33-0237-80fa-87fd-ee7d9550ce26" class="" dir="auto">6. LINE 搭配芫荽的視覺效果</h3><p id="3e7c7f33-0237-803d-8b91-e73bbf8a8f51" class="" dir="auto">LINE 本身的配色主要是：</p><ul id="3e7c7f33-0237-80e7-8dfb-fbccd59d6f80" class="bulleted-list" dir="auto"><li style="list-style-type:disc">綠色</li></ul><ul id="3e7c7f33-0237-8023-8fb4-eddd033cc412" class="bulleted-list" dir="auto"><li style="list-style-type:disc">白色</li></ul><ul id="3e7c7f33-0237-809c-bb1e-fc481be58880" class="bulleted-list" dir="auto"><li style="list-style-type:disc">黑色</li></ul><ul id="3e7c7f33-0237-8004-a217-d1efb172318f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">灰色</li></ul><p id="3e7c7f33-0237-809c-bcd4-f54c046b0b0a" class="" dir="auto">LINE 的介面本身很現代、簡潔，而芫荽則比較有手寫感。</p><p id="3e7c7f33-0237-8026-9bca-c1f23182f53a" class="" dir="auto">兩者搭配後形成一種平衡：</p><blockquote id="3e7c7f33-0237-80a5-981e-da69b57e52a0" class="" dir="auto">現代的數位介面＋比較有人味的字體。</blockquote><p id="3e7c7f33-0237-80d4-862a-d930d83afed1" class="" dir="auto">所以芫荽能讓介面看起來比較親切，但又不會破壞 LINE 原本清楚、簡潔的品牌風格。</p><hr id="3e7c7f33-0237-805a-86b0-d57dbda6f747" dir="auto"/><h1 id="3e7c7f33-0237-80ea-9aed-ea0469a495af" class="" dir="auto">二、配色案例：《蠟筆小新》</h1><h2 id="3e7c7f33-0237-807c-aac9-f0fe58f57037" class="" dir="auto">1. 配色組合</h2><p id="3e7c7f33-0237-8095-b664-c6a5f1c218cb" class="" dir="auto">《蠟筆小新》標題常見的視覺組合是：</p><ul id="3e7c7f33-0237-808c-a21c-db47c087799f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">橘色字</li></ul><ul id="3e7c7f33-0237-801e-8346-cf49abcbd23f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">黑色粗外框</li></ul><ul id="3e7c7f33-0237-809a-bfd1-c2f6796aedb4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">米白色背景</li></ul><p id="3e7c7f33-0237-803e-aa86-f88df00ed689" class="" dir="auto">整體形成很明顯的：</p><p id="3e7c7f33-0237-8045-b85a-fce7996b370d" class="" dir="auto"><strong>活潑、童趣、漫畫感、復古感。</strong></p><hr id="3e7c7f33-0237-8018-ae90-e02be0afa8ce" dir="auto"/><h2 id="3e7c7f33-0237-8031-8f91-ce39af0870db" class="" dir="auto">2. 為什麼使用橘色？</h2><p id="3e7c7f33-0237-80df-97cb-c261a2f7638b" class="" dir="auto">橘色本身介於紅色與黃色之間，因此同時具有兩種顏色的特性。</p><h3 id="3e7c7f33-0237-8043-b797-f0ebad36d9cd" class="" dir="auto">紅色帶來：</h3><ul id="3e7c7f33-0237-8026-abb1-faae4df202d6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">醒目</li></ul><ul id="3e7c7f33-0237-8008-b50e-cd48d4010d44" class="bulleted-list" dir="auto"><li style="list-style-type:disc">熱鬧</li></ul><ul id="3e7c7f33-0237-807b-87f6-e9f813c8b11a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">能量感</li></ul><h3 id="3e7c7f33-0237-80ad-b34e-ff0a6a06cf1d" class="" dir="auto">黃色帶來：</h3><ul id="3e7c7f33-0237-805f-98f8-ee850770c725" class="bulleted-list" dir="auto"><li style="list-style-type:disc">明亮</li></ul><ul id="3e7c7f33-0237-802d-98ae-ec6615ffd286" class="bulleted-list" dir="auto"><li style="list-style-type:disc">活潑</li></ul><ul id="3e7c7f33-0237-805c-bcbb-fad594aa12e9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">童趣</li></ul><p id="3e7c7f33-0237-80db-be34-fe5266580079" class="" dir="auto">而橘色剛好結合兩者：</p><blockquote id="3e7c7f33-0237-80c7-9b97-f49ebf3f2511" class="" dir="auto">有紅色的醒目，又有黃色的輕鬆與親切。</blockquote><p id="3e7c7f33-0237-808a-a636-d2cc0a186ef6" class="" dir="auto">因此很符合《蠟筆小新》搞笑、調皮、活潑的作品氣質。</p><hr id="3e7c7f33-0237-80ac-811a-c320fb57ab1a" dir="auto"/><h2 id="3e7c7f33-0237-809e-b647-dd214bb7e268" class="" dir="auto">3. 為什麼不是紅色？</h2><p id="3e7c7f33-0237-8061-b455-fb8993e13158" class="" dir="auto">如果整個標題改成紅色：</p><ul id="3e7c7f33-0237-8001-8937-c140988c2ab0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">視覺會更強烈</li></ul><ul id="3e7c7f33-0237-80a8-a9d4-fe2b0e19fb5f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">衝擊感更高</li></ul><ul id="3e7c7f33-0237-803a-9db8-f44325bad571" class="bulleted-list" dir="auto"><li style="list-style-type:disc">容易有警示、熱血或刺激的感覺</li></ul><p id="3e7c7f33-0237-80fa-ac89-fa2643421edc" class="" dir="auto">相較之下，《蠟筆小新》比較偏向幽默、搞笑與童趣，所以紅色可能太強。</p><hr id="3e7c7f33-0237-8020-95fa-ea8ca0a2d0be" dir="auto"/><h2 id="3e7c7f33-0237-80a6-b84f-cc14258ff15e" class="" dir="auto">4. 為什麼不是黃色？</h2><p id="3e7c7f33-0237-808d-931c-d05733aa1180" class="" dir="auto">黃色本身很明亮，也有童趣，但如果搭配米白背景：</p><ul id="3e7c7f33-0237-805b-ab21-f46f6a07f011" class="bulleted-list" dir="auto"><li style="list-style-type:disc">對比會比較弱</li></ul><ul id="3e7c7f33-0237-80c0-9644-edf905cd3707" class="bulleted-list" dir="auto"><li style="list-style-type:disc">遠看辨識度較低</li></ul><ul id="3e7c7f33-0237-80b9-a0b8-d05d5184565f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">容易顯得太輕</li></ul><p id="3e7c7f33-0237-80fa-8c46-c70658872554" class="" dir="auto">因此橘色會比黃色更穩定，也更容易成為畫面的焦點。</p><hr id="3e7c7f33-0237-800d-a64a-cad0a255a298" dir="auto"/><h2 id="3e7c7f33-0237-806d-a137-eddb4939e12f" class="" dir="auto">5. 紅色＋黃色＝橘色？</h2><p id="3e7c7f33-0237-80bf-affb-ce75185e7705" class="" dir="auto">如果從顏料或印刷色彩的角度來看：</p><p id="3e7c7f33-0237-8095-a4fd-cac688825fba" class="" dir="auto"><strong>紅色＋黃色可以混合出橘色。</strong></p><p id="3e7c7f33-0237-8051-b29e-c7dafffd7e34" class="" dir="auto">而這一點和小新的經典服裝非常有趣：</p><ul id="3e7c7f33-0237-8096-afa2-d063d264413c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">紅色上衣</li></ul><ul id="3e7c7f33-0237-80a0-8716-f4bc322fc6ab" class="bulleted-list" dir="auto"><li style="list-style-type:disc">黃色短褲</li></ul><p id="3e7c7f33-0237-800a-9c8b-d0b4f1098dea" class="" dir="auto">所以可以把標題的橘色理解為：</p><blockquote id="3e7c7f33-0237-805a-a29b-e411c0142c8d" class="" dir="auto">小新兩個代表色的综合色彩。</blockquote><p id="3e7c7f33-0237-8011-8253-dc5d89528340" class="" dir="auto">這是一個很有意思的視覺聯想。</p><p id="3e7c7f33-0237-807a-afb2-f3968bc8759e" class="" dir="auto">但如果沒有官方設計資料證實，應該寫成：</p><blockquote id="3e7c7f33-0237-806e-ad1f-d0ad2b7ec77c" class="" dir="auto">橘色「可以理解為」呼應小新的紅色上衣與黃色短褲。</blockquote><p id="3e7c7f33-0237-8063-ae82-fac25b2f48fb" class="" dir="auto">而不是直接說這就是設計師的原始意圖。</p><hr id="3e7c7f33-0237-80d4-8076-d78f9b0c2d94" dir="auto"/><h2 id="3e7c7f33-0237-80c2-a43d-fd5e3d998c21" class="" dir="auto">6. 黑色粗外框的作用</h2><p id="3e7c7f33-0237-8027-ba3b-ff4972d82713" class="" dir="auto">黑色外框可以：</p><ul id="3e7c7f33-0237-802e-8d1a-df193e6450c2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">增加文字辨識度</li></ul><ul id="3e7c7f33-0237-804c-8c9f-f87186895ca8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">強化漫畫感</li></ul><ul id="3e7c7f33-0237-8085-a920-cf40685f1e77" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓橘色更加突出</li></ul><ul id="3e7c7f33-0237-8052-9368-de634fe7363c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">和畫面中的黑色插畫元素產生呼應</li></ul><p id="3e7c7f33-0237-8049-af90-fcbe877ea6f7" class="" dir="auto">因此即使橘色本身比較柔和，加入黑色之後仍然非常醒目。</p><hr id="3e7c7f33-0237-801b-82c7-e4ee74543c9d" dir="auto"/><h2 id="3e7c7f33-0237-80e2-8bd2-c893067c4fdd" class="" dir="auto">7. 米白背景的作用</h2><p id="3e7c7f33-0237-804b-a5ab-dfd4601dceb7" class="" dir="auto">米白色不像純白那麼冷。</p><p id="3e7c7f33-0237-808e-9b91-e4b0f936d148" class="" dir="auto">它會帶來：</p><ul id="3e7c7f33-0237-8014-8f19-e129acf50150" class="bulleted-list" dir="auto"><li style="list-style-type:disc">柔和感</li></ul><ul id="3e7c7f33-0237-80d7-b3dc-ddd510120ac2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">紙張感</li></ul><ul id="3e7c7f33-0237-806a-9ebe-db3a95bc5b1d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">復古印刷感</li></ul><ul id="3e7c7f33-0237-8022-a58d-d97d71842a44" class="bulleted-list" dir="auto"><li style="list-style-type:disc">舊漫畫感</li></ul><p id="3e7c7f33-0237-80ff-98f5-e9186b70229e" class="" dir="auto">所以橘色＋黑色＋米白的組合，會讓整體看起來既活潑，又帶一點復古。</p><hr id="3e7c7f33-0237-808f-a727-cb788a9e7db7" dir="auto"/><h1 id="3e7c7f33-0237-8037-9602-e9deb83b1442" class="" dir="auto">三、生活中的類似配色案例</h1><p id="3e7c7f33-0237-80fb-9379-e681f74cfc57" class="" dir="auto">「橘色＋黑色＋米白」並不是只出現在《蠟筆小新》。</p><p id="3e7c7f33-0237-8004-97d3-c7627960445f" class="" dir="auto">生活中也常出現在：</p><ul id="3e7c7f33-0237-8011-b8cc-ea7a9cbbbf2f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">復古漢堡店</li></ul><ul id="3e7c7f33-0237-8090-8e49-c1bc8d57e6c1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">咖啡店</li></ul><ul id="3e7c7f33-0237-807e-ab99-e1c6cac7373b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">餐廳菜單</li></ul><ul id="3e7c7f33-0237-8066-a536-ffde94200023" class="bulleted-list" dir="auto"><li style="list-style-type:disc">食品包裝</li></ul><ul id="3e7c7f33-0237-8028-9438-d2008abb3c37" class="bulleted-list" dir="auto"><li style="list-style-type:disc">文創市集海報</li></ul><ul id="3e7c7f33-0237-800c-be4e-f66d73dac903" class="bulleted-list" dir="auto"><li style="list-style-type:disc">復古 T-shirt</li></ul><ul id="3e7c7f33-0237-80d2-ba47-c155d490beb9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">漫畫與童書設計</li></ul><p id="3e7c7f33-0237-8076-a046-d1bf8535b9da" class="" dir="auto">這些案例通常都是利用：</p><blockquote id="3e7c7f33-0237-8014-a178-e2724bd4d0f5" class="" dir="auto">橘色吸引目光＋黑色增加辨識度＋米白降低刺激感。</blockquote><p id="3e7c7f33-0237-8062-baf7-cd85b97af718" class="" dir="auto">因此很適合營造：</p><p id="3e7c7f33-0237-8057-97e9-ee2313b6551c" class="" dir="auto"><strong>親切、熱鬧、復古又容易辨識的視覺效果。</strong></p><hr id="3e7c7f33-0237-8062-8bc4-c868974daaf6" dir="auto"/><h1 id="3e7c7f33-0237-8009-b1a0-d8811f2a1f31" class="" dir="auto">四、兩個案例的共同點</h1><p id="3e7c7f33-0237-800b-a4a2-f826a1d732e9" class="" dir="auto">雖然「芫荽」是在討論字體，《蠟筆小新》是在討論配色，但兩者其實有一個共同點：</p><h2 id="3e7c7f33-0237-8005-8389-d8565246607f" class="" dir="auto">都在用視覺設計建立「親切感」</h2><h3 id="3e7c7f33-0237-8032-9121-c4f9533b8467" class="" dir="auto">芫荽</h3><p id="3e7c7f33-0237-80c8-92d5-ec406bdc6434" class="" dir="auto">透過硬筆書寫感，讓數位文字看起來不像機械字，而更接近日常書寫。</p><h3 id="3e7c7f33-0237-8003-b9c7-d9946154f9a7" class="" dir="auto">《蠟筆小新》</h3><p id="3e7c7f33-0237-801e-9d5d-d33d5409fcea" class="" dir="auto">透過橘色、黑色與米白色，建立活潑、童趣、漫畫式的視覺感受。</p><p id="3e7c7f33-0237-8061-8fc1-d1b174610e27" class="" dir="auto">所以兩個案例都說明：</p><blockquote id="3e7c7f33-0237-8039-becb-d66e5db2208c" class="" dir="auto">設計不只是「好不好看」，而是字體與顏色都能傳達個性、情緒與文化感。</blockquote><hr id="3e7c7f33-0237-80b3-92b7-f2c46c65060e" dir="auto"/><h1 id="3e7c7f33-0237-80c6-81b0-efb9c971f3b0" class="" dir="auto">五、圖卡</h1><figure id="3e7c7f33-0237-80e9-80fa-f16dd30ba3d3" class="image" data-notion-image="%E4%BD%9C%E6%A5%AD3%20%EF%BD%9C%E8%89%B2%E5%BD%A9%E6%90%AD%E9%85%8D%E8%88%87%E5%AD%97%E9%AB%94%E6%8E%A2%E7%B4%A2/ChatGPT_%E5%9C%96%E5%83%8F_2026%E5%B9%B49%E6%9C%8826%E6%97%A5_%E4%B8%8B%E5%8D%8812_52_58.png" dir="ltr"><a href="%E4%BD%9C%E6%A5%AD3%20%EF%BD%9C%E8%89%B2%E5%BD%A9%E6%90%AD%E9%85%8D%E8%88%87%E5%AD%97%E9%AB%94%E6%8E%A2%E7%B4%A2/ChatGPT_%E5%9C%96%E5%83%8F_2026%E5%B9%B49%E6%9C%8826%E6%97%A5_%E4%B8%8B%E5%8D%8812_52_58.png"><img style="width:691.9921875px" src="%E4%BD%9C%E6%A5%AD3%20%EF%BD%9C%E8%89%B2%E5%BD%A9%E6%90%AD%E9%85%8D%E8%88%87%E5%AD%97%E9%AB%94%E6%8E%A2%E7%B4%A2/ChatGPT_%E5%9C%96%E5%83%8F_2026%E5%B9%B49%E6%9C%8826%E6%97%A5_%E4%B8%8B%E5%8D%8812_52_58.png"/></a></figure><h1 id="3e7c7f33-0237-80e8-b1fc-e57ad98b4c93" class="" dir="auto">六、心得</h1><p id="3e7c7f33-0237-800d-9ddb-e9d8a1f9ac14" class="" dir="auto">這次我選擇分析「芫荽」字體與《蠟筆小新》的配色，其中最主要的原因，是因為芫荽本來就是我平常很常使用的字體。以前在做一些比較輕鬆的版面時，我常常會很自然地選到它。對我來說，芫荽不像一般黑體那麼正式，也不會有太強烈的設計感，它看起來比較生活化的感覺。很多時候我其實沒有特別思考原因，只是會覺得「這個地方用芫荽好像比較適合」。這次透過分析後，我才發現，原來自己一直喜歡它，是因為它圓潤、帶有手寫感，又有一點不規則的筆畫，讓文字看起來比較有溫度，也比較不會給人距離感。</p><p id="3e7c7f33-0237-80cf-8356-dddf0f059abc" class="" dir="auto">和 AI 討論時，我突然注意到一件以前完全沒有想過的事：紅色＋黃色會讓人聯想到橘色，而小新的衣服剛好就是紅色上衣＋黃色短褲。 我重新去看小新的字體配色，發現這兩種顏色放在一起，本身就會形成一種很溫暖、活潑的視覺感受，也和小新的角色形象很接近。</p><p id="3e7c7f33-0237-8019-b506-ecb1420b1f8d" class="" dir="auto">這次使用 AI 最大的收穫，是讓我把原本單純「覺得好看、所以常用」的直覺，慢慢整理成可以說清楚的設計理由。透過一直追問「為什麼」，我開始從字形、色彩、情緒與辨識度去理解自己的選擇。也因為芫荽是我真的常用的字體，所以這次分析對我來說不只是認識一款字體，更像是在重新理解自己平常使用習慣。</p><h1 id="3e7c7f33-0237-8043-853d-d1e4ccbc5471" class="" dir="auto">七、與AI討論的原始連結</h1><p id="3e7c7f33-0237-8038-88be-f5f4ddb3c609" class="" dir="auto"><a href="https://chatgpt.com/share/6ab7560d-2658-83ee-b9e9-71cc031531e0">https://chatgpt.com/share/6ab7560d-2658-83ee-b9e9-71cc031531e0</a></p><h1 id="3e7c7f33-0237-8002-8b20-ecc1e72c5128" class="" dir="auto">八、練習設計作品</h1><figure id="3e7c7f33-0237-8046-9733-ed8c11014107" class="image" data-notion-image="%E4%BD%9C%E6%A5%AD3%20%EF%BD%9C%E8%89%B2%E5%BD%A9%E6%90%AD%E9%85%8D%E8%88%87%E5%AD%97%E9%AB%94%E6%8E%A2%E7%B4%A2/ChatGPT_%E5%9C%96%E5%83%8F_2026%E5%B9%B49%E6%9C%8826%E6%97%A5_%E4%B8%8B%E5%8D%8801_22_15.png" dir="ltr"><a href="%E4%BD%9C%E6%A5%AD3%20%EF%BD%9C%E8%89%B2%E5%BD%A9%E6%90%AD%E9%85%8D%E8%88%87%E5%AD%97%E9%AB%94%E6%8E%A2%E7%B4%A2/ChatGPT_%E5%9C%96%E5%83%8F_2026%E5%B9%B49%E6%9C%8826%E6%97%A5_%E4%B8%8B%E5%8D%8801_22_15.png"><img style="width:691.9921875px" src="%E4%BD%9C%E6%A5%AD3%20%EF%BD%9C%E8%89%B2%E5%BD%A9%E6%90%AD%E9%85%8D%E8%88%87%E5%AD%97%E9%AB%94%E6%8E%A2%E7%B4%A2/ChatGPT_%E5%9C%96%E5%83%8F_2026%E5%B9%B49%E6%9C%8826%E6%97%A5_%E4%B8%8B%E5%8D%8801_22_15.png"/></a></figure><p id="3e7c7f33-0237-8094-99f9-c06aff8ca5d1" class="" dir="auto">
+</p><p id="3e7c7f33-0237-8043-a7e2-cbe43067216d" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
