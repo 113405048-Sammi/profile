@@ -1,6 +1,5 @@
-Sammi 個人網站（含攝影照片、8 份 Notion 作業及 UI／UX 學習圖卡）
+Sammi 個人網站 GitHub Pages 完整版
 
-將本 ZIP 解壓後，進入 sammi-website-with-design-projects 資料夾，將裡面的 index.html、style.css、script.js、assets 與 projects 上傳到 GitHub 儲存庫根目錄。
-請勿將整個外層資料夾放進儲存庫根目錄。
-GitHub Pages 設定 Settings > Pages > Deploy from a branch > main > /(root)。
-注意：Notion 匯出的頁面可能包含外部連結；作業 2 和 4 的 HEIC 圖片若未成功轉為 JPG，部分瀏覽器可能無法顯示。
+將 ZIP 解壓縮後，把 index.html、style.css、script.js、work1.html 至 work9.html 以及 assets 資料夾內所有檔案直接放在 GitHub 儲存庫根目錄。
+首頁含 AI共學和桌曆設計區塊。作業 1-8 內容取自已提供 Notion 匯出 HTML；work9 是 2027 桌曆專頁初版，尚缺正式桌曆作品圖，請日後補入。
+若 GitHub 已有名為 projects 的錯誤檔案，新版本不需要 projects 資料夾。
